@@ -1,0 +1,113 @@
+{
+ "brain": {
+  "deaths": 34103,
+  "yll": 688800,
+  "burden": 85400032240,
+  "ypd": 20.2,
+  "meanage": 66.1,
+  "avg_vsly": 123983.8
+ },
+ "bladder2023": {
+  "deaths": 39814,
+  "yll": 433345,
+  "burden": 51979504120,
+  "ypd": 10.88,
+  "meanage": 78.8,
+  "avg_vsly": 119949.5,
+  "yll65": 100296,
+  "burden65": 11946492560
+ },
+ "ratio_burden": 1.64,
+ "ratio_ypd": 1.86,
+ "age_gap": 12.7,
+ "bencina_pub": {
+  "deaths": 44275,
+  "yll": 235720,
+  "burden": 28472904556,
+  "ypd_32": 5.32
+ },
+ "bladder_ypd_discounted3pct": 8.74,
+ "refyear": {
+  "n": 15,
+  "pct": -1.1
+ },
+ "shapley": {
+  "diff": 33420528120,
+  "components": {
+   "deaths": {
+    "eur": -10842943204,
+    "pct": -32.4
+   },
+   "ypd": {
+    "eur": 41964165142,
+    "pct": 125.6
+   },
+   "avg": {
+    "eur": 2299306181,
+    "pct": 6.9
+   }
+  }
+ },
+ "sensitivity": {
+  "integer_mid": {
+   "burden": 86960278640,
+   "pct": 1.8
+  },
+  "sex_specific": {
+   "deaths": 34103,
+   "yll": 676932,
+   "burden": 83960002240,
+   "pct": -1.69
+  },
+  "uniform": {
+   "median_v": 110400,
+   "median": 76043520000,
+   "mean_v": 122419,
+   "mean": 84322451612,
+   "median_pct": -11.0,
+   "mean_pct": -1.3
+  },
+  "discount": {
+   "0.0": {
+    "brain": 50810471532,
+    "pct": -40.5,
+    "bladder": 30977530294,
+    "ratio": 1.64
+   },
+   "0.015": {
+    "brain": 66943677237,
+    "pct": -21.6,
+    "bladder": 40775416457,
+    "ratio": 1.64
+   },
+   "0.05": {
+    "brain": 112861349472,
+    "pct": 32.2,
+    "bladder": 68646859670,
+    "ratio": 1.64
+   }
+  },
+  "income_elasticity": {
+   "0.8": {
+    "brain": 89807896686,
+    "pct": 5.2,
+    "ratio": 1.66
+   },
+   "1.0": {
+    "brain": 86391858595,
+    "pct": 1.2,
+    "ratio": 1.68
+   },
+   "1.2": {
+    "brain": 83710204402,
+    "pct": -2.0,
+    "ratio": 1.7
+   }
+  },
+  "band95": {
+   "deaths": 108,
+   "yll": 362,
+   "pct_yll": 0.053
+  }
+ }
+}

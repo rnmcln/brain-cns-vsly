@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Step 6: Generate Figures 1-3 in a restrained, low-ink journal style (pastel palette,
+slim marks, minimal furniture). Exports vector PDF plus 600 dpi PNG and TIFF."""
+import os, numpy as np, pandas as pd, matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt, matplotlib.ticker as mticker, matplotlib.patches as mpatches
+_D=os.path.join(os.path.dirname(__file__),'..','data'); _O=os.path.join(os.path.dirname(__file__),'..','output'); os.makedirs(_O,exist_ok=True)
+
+# soft, desaturated, colour-blind-safe palette
+TEAL='#6ea6ab'; GREY='#c7d0d3'; PALE='#e7ecec'; BLUEGREY='#c3ccd0'; BRICK='#b06a63'
+TEALLINE='#5f9096'; AXCOL='#5a5a5a'; GRID='#f1f3f3'
+plt.rcParams.update({'font.family':'sans-serif','font.sans-serif':['Liberation Sans','Arial','Helvetica','DejaVu Sans'],
+ 'axes.edgecolor':AXCOL,'axes.linewidth':0.4,'xtick.color':AXCOL,'ytick.color':AXCOL,
+ 'text.color':'#262626','axes.labelcolor':'#262626','font.size':9})
+AXT=10; TICK=8.5; PANEL=10.5; SMALL=8
+def save(fig,name):
+    fig.savefig(os.path.join(_O,f'{name}.pdf'),bbox_inches='tight',facecolor='white')
+    fig.savefig(os.path.join(_O,f'{name}.png'),bbox_inches='tight',facecolor='white',dpi=600)
+    fig.savefig(os.path.join(_O,f'{name}.tiff'),bbox_inches='tight',facecolor='white',dpi=600,pil_kwargs={'compression':'tiff_lzw'})
+    plt.close(fig)
+
+# ================= FIGURE 1 =================
+cs=pd.read_csv(os.path.join(_D,'country_results.csv')).sort_values('cost_per_capita')
+med=cs.cost_per_capita.median(); small=set(cs[cs.population<2_000_000].geo)
+cols=[PALE if r.geo in small else (TEAL if r.cost_per_capita>=med else GREY) for _,r in cs.iterrows()]
+fig,ax=plt.subplots(figsize=(6.4,9.0)); fig.subplots_adjust(left=0.16,right=0.97,top=0.95,bottom=0.06)
+yv=np.arange(len(cs)); ax.barh(yv,cs.cost_per_capita,color=cols,height=0.55,zorder=3)
+ax.axvline(med,color='#c2cacd',linestyle=(0,(4,4)),linewidth=0.6,zorder=2)
+ax.text(med,len(cs)-0.1,'Median, EUR 174',fontsize=7.5,color='#8b9195',ha='center',va='bottom')
+ax.set_yticks(yv); ax.set_yticklabels(cs.country,fontsize=TICK); ax.set_ylim(-0.9,len(cs)+0.3)
+ax.set_xlim(0,315); ax.set_xlabel('Per-capita VSLY burden, EUR',fontsize=AXT)
+ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x,_:f'{x:,.0f}'))
+ax.grid(axis='x',color=GRID,linewidth=0.5,zorder=0)
+for s in ['top','right','left']: ax.spines[s].set_visible(False)
+ax.tick_params(axis='y',length=0,labelsize=TICK); ax.tick_params(axis='x',length=2.5,labelsize=TICK)
+save(fig,'figure1')
+
+# ================= FIGURE 2 =================
+yll=pd.read_csv(os.path.join(_D,'yll_detail.csv'))
+disp={'Y_LT1':'0-4','Y1-4':'0-4','Y5-9':'5-9','Y10-14':'10-14','Y15-19':'15-19','Y20-24':'20-24','Y25-29':'25-29','Y30-34':'30-34','Y35-39':'35-39','Y40-44':'40-44','Y45-49':'45-49','Y50-54':'50-54','Y55-59':'55-59','Y60-64':'60-64','Y65-69':'65-69','Y70-74':'70-74','Y75-79':'75-79','Y80-84':'80-84','Y85-89':'85-89','Y90-94':'90-94','Y_GE95':'95+'}
+yll['ag']=yll.age.map(disp)
+order=['0-4','5-9','10-14','15-19','20-24','25-29','30-34','35-39','40-44','45-49','50-54','55-59','60-64','65-69','70-74','75-79','80-84','85-89','90-94','95+']
+g=yll.groupby('ag').agg(deaths=('deaths','sum'),yll=('yll','sum')).reindex(order).reset_index()
+g['dp']=g.deaths/g.deaths.sum()*100; g['yp']=g.yll/g.yll.sum()*100
+u65=order[:13]; colr=[TEAL if a in u65 else BLUEGREY for a in g.ag]
+fig,(a1,a2)=plt.subplots(1,2,figsize=(8.4,6.4),sharey=True); fig.subplots_adjust(wspace=0.12,bottom=0.14,top=0.92)
+yy=np.arange(len(g)); pl_letter={'Deaths':'a','Years of life lost':'b'}
+for ax,vals,lab,pl in [(a1,g.dp,'Share of total deaths (%)','Deaths'),(a2,g.yp,'Share of total YLL (%)','Years of life lost')]:
+    ax.barh(yy,vals,color=colr,height=0.52,zorder=3)
+    ax.set_xlim(0,16); ax.set_xticks([0,4,8,12,16]); ax.set_xlabel(lab,fontsize=AXT)
+    ax.grid(axis='x',color=GRID,linewidth=0.5,zorder=0)
+    for s in ['top','right','left']: ax.spines[s].set_visible(False)
+    ax.tick_params(axis='y',length=0); ax.tick_params(axis='x',length=2.5,labelsize=TICK)
+    ax.text(0.0,1.02,pl_letter[pl],transform=ax.transAxes,fontsize=PANEL+0.5,fontweight='bold',va='bottom',ha='left',color='#222')
+    ax.text(0.045,1.02,pl,transform=ax.transAxes,fontsize=PANEL,fontweight='semibold',va='bottom',ha='left',color='#333')
+a1.set_yticks(yy); a1.set_yticklabels(g.ag,fontsize=TICK); a1.set_ylabel('Age group (years)',fontsize=AXT); a1.set_ylim(-0.8,len(g)+0.6)
+fig.legend(handles=[mpatches.Patch(color=TEAL,label='Age under 65'),mpatches.Patch(color=BLUEGREY,label='Age 65 and over')],
+           loc='lower center',ncol=2,fontsize=SMALL,frameon=False,bbox_to_anchor=(0.5,0.01))
+save(fig,'figure2')
+
+# ================= FIGURE 3 =================
+mc=pd.read_csv(os.path.join(_D,'tableS7_multicancer.csv')); K=0.0060
+fig,ax=plt.subplots(figsize=(7.6,5.6)); fig.subplots_adjust(right=0.77,left=0.10,bottom=0.12,top=0.97)
+for _,r in mc.iterrows():
+    n=r.Cancer
+    if 'Brain' in n: fc,ec,lw=BRICK,'white',0.8
+    elif 'Bladder' in n: fc,ec,lw=PALE,TEALLINE,1.3
+    else: fc,ec,lw=PALE,'white',0.8
+    ax.scatter(r.Mean_age_death,r.YLL_per_death,s=K*r.Deaths,color=fc,alpha=0.9,edgecolor=ec,linewidth=lw,
+               zorder=5 if 'Brain' in n else (4 if 'Bladder' in n else 3))
+ax.set_xlim(63.5,83.2); ax.set_ylim(8,22)
+off={'Brain/CNS':(14,3,'left'),'Lung':(-7,20,'center'),'Melanoma':(8,20,'left'),'Breast':(27,2,'left'),
+     'Stomach':(-22,-8,'right'),'Pancreas':(28,-6,'left'),'Colorectal':(5,-22,'left'),
+     'Bladder':(12,13,'left'),'Prostate':(14,-2,'left')}
+for _,r in mc.iterrows():
+    n=r.Cancer; nm=n.split(' (')[0]
+    dx,dy,ha=off[n.split(' (')[0]]
+    if 'Brain' in n: c,fw=BRICK,'bold'
+    elif 'Bladder' in n: c,fw=TEALLINE,'normal'
+    else: c,fw='#4a5256','normal'
+    ax.annotate(nm,(r.Mean_age_death,r.YLL_per_death),xytext=(dx,dy),textcoords='offset points',fontsize=SMALL,ha=ha,va='center',
+                color=c,fontweight=fw,arrowprops=dict(arrowstyle='-',color='#ccd2d4',lw=0.5,shrinkA=0,shrinkB=3))
+ax.set_xlabel('Weighted mean age at death, years',fontsize=AXT); ax.set_ylabel('YLL per death, years',fontsize=AXT)
+for s in ['top','right']: ax.spines[s].set_visible(False)
+ax.grid(color=GRID,linewidth=0.5,zorder=0); ax.tick_params(length=2.5,labelsize=TICK)
+# --- custom size legend: 3 non-overlapping circles in a side axes ---
+lax=fig.add_axes([0.79,0.30,0.20,0.56]); lax.set_xlim(0,1); lax.set_ylim(0,1); lax.axis('off')
+lax.text(0.06,0.97,'Deaths (bubble area)',fontsize=SMALL,fontweight='semibold',va='center',ha='left',color='#333')
+for d,yc in [(50000,0.18),(150000,0.46),(250000,0.80)]:
+    lax.scatter(0.32,yc,s=K*d,facecolor=PALE,edgecolor='#c4cbce',linewidth=0.6,clip_on=False)
+    lax.text(0.66,yc,f'{d:,}',fontsize=SMALL,va='center',ha='left',color='#333')
+save(fig,'figure3')
+print('Figures 1-3 saved (pastel low-ink; PDF + 600 dpi PNG/TIFF)')
