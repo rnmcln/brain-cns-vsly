@@ -44,7 +44,7 @@ def title(ws,txt,ncol):
 
 # Table 1
 ws=wb.active; ws.title='Table 1'; title(ws,'Table 1. Brain and CNS cancer mortality (ICD-10 C70-C72), years of life lost (YLL) and VSLY-based mortality burden, 31 European countries, 2023.',7)
-hdr(ws,3,['Country','Deaths','YLL','YLL <65','VSLY (EUR)','Cost of VSLY (EUR)','Cost of VSLY <65 (EUR)'],[16,12,12,12,14,20,20]); row=4
+hdr(ws,3,['Country','Deaths','YLL','YLL <65','VSLY (EUR)','VSLY burden (EUR)','VSLY burden <65 (EUR)'],[16,12,12,12,14,20,20]); row=4
 for _,r in csa.iterrows():
     for j,v in enumerate([r.country,int(r.deaths),int(r.yll),int(r.yll_lt65),int(r.vsly),int(r.cost_vsly),int(r.cost_vsly_lt65)],1):
         c=ws.cell(row=row,column=j,value=v); c.font=df; c.border=bt
@@ -124,7 +124,7 @@ hdr(w,3,['Quantity','Brain/CNS (this study)','Bladder, recomputed (this study, p
 inp=[('ICD-10 code','C70-C72','C67','C67'),('Countries (n)',31,31,'32 (incl. UK)'),('Reference year',2023,2023,2024),
  ('Deaths',TD,B['deaths'],BENC['deaths']),('YLL',TY,B['yll'],BENC['yll']),
  ('YLL per death',round(TY/TD,2),B['ypd'],BENC['ypd_32']),
- ('Mean age at death (yr)',R['brain']['meanage'],B['meanage'],'~73 (diagnosis)'),
+ ('Mean age at death (yr)',R['brain']['meanage'],B['meanage'],'—'),
  ('Total VSLY burden (EUR)',TC,B['burden'],BENC['burden']),
  ('Average VSLY per YLL (EUR)',round(TC/TY,0),B['avg_vsly'],round(BENC['burden']/BENC['yll'],0))]
 row=4
@@ -143,7 +143,7 @@ for f,lab in [('ypd','Higher YLL per death'),('deaths','Difference in death coun
 for j,v in enumerate(['Total difference',diff,'100.0%'],1):
     c=w.cell(row=row,column=j,value=v); c.font=bff; c.border=bh
     if j==2:c.number_format='#,##0'
-row+=1; note(w,row,4,'Primary comparator is the bladder estimate recomputed under the identical pipeline (C67, 2023, same 31 countries, same VSLY). The published Bencina bladder YLL per death (5.32) is roughly half the undiscounted remaining life expectancy used here (10.88); discounting at 3%% reduces the recomputed value only to %.2f, so the published figure reflects a different YLL construction. Shapley values are the mean marginal contribution of each factor (deaths x YLL-per-death x average VSLY) over all six orderings; the YLL-per-death contribution exceeds 100%% because it is partly offset by the smaller brain/CNS death count.'%R['bladder_ypd_discounted3pct'])
+row+=1; note(w,row,4,'Primary comparator is the bladder estimate recomputed under the identical pipeline (C67, 2023, same 31 countries, same VSLY). The published Bencina bladder YLL per death (5.32) is roughly half the undiscounted remaining life expectancy used here (10.88); discounting at 3%% reduces the recomputed value only to %.2f, so the published figure reflects a different YLL construction. The published external reference reported age at diagnosis (approximately 73 years), not mean age at death, so no comparable mean age at death is shown for it. Shapley values are the mean marginal contribution of each factor (deaths x YLL-per-death x average VSLY) over all six orderings; the YLL-per-death contribution exceeds 100%% because it is partly offset by the smaller brain/CNS death count.'%R['bladder_ypd_discounted3pct'])
 
 # S5 audit
 w=wb.create_sheet('Table S5 Audit'); title(w,'Table S5. Pipeline audit: headline quantities, brain/CNS vs recomputed bladder (both 2023, 31 countries, identical method).',4)
@@ -220,7 +220,7 @@ note(w,row,6,'All quantities recomputed under the present pipeline (undiscounted
 # S8 bladder country-level
 w=wb.create_sheet('Table S8 Bladder'); title(w,'Table S8. Recomputed bladder cancer (C67) comparator by country (2023, identical pipeline).',5)
 blad['cpc']=blad.cost/blad.geo.map(dict(zip(cs.geo,cs.population)))
-hdr(w,3,['Country','Deaths','YLL','VSLY (EUR)','Cost of VSLY (EUR)'],[16,12,12,14,20]); row=4
+hdr(w,3,['Country','Deaths','YLL','VSLY (EUR)','VSLY burden (EUR)'],[16,12,12,14,20]); row=4
 for _,r in blad.sort_values('country').iterrows():
     for j,v in enumerate([r.country,int(r.deaths),int(r.yll),int(r.vsly),int(r.cost)],1):
         c=w.cell(row=row,column=j,value=v); c.font=df; c.border=bt

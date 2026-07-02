@@ -90,4 +90,17 @@ for d,yc in [(50000,0.18),(150000,0.46),(250000,0.80)]:
     lax.scatter(0.32,yc,s=K*d,facecolor=PALE,edgecolor='#c4cbce',linewidth=0.6,clip_on=False)
     lax.text(0.66,yc,f'{d:,}',fontsize=SMALL,va='center',ha='left',color='#333')
 save(fig,'figure3')
-print('Figures 1-3 saved (pastel low-ink; PDF + 600 dpi PNG/TIFF)')
+
+# ================= SUPPLEMENTARY FIGURE S1: crude mortality per 100,000 =================
+cs2=pd.read_csv(os.path.join(_D,'country_results.csv')).sort_values('deaths_per_100k')
+fig,ax=plt.subplots(figsize=(6.4,9.0)); fig.subplots_adjust(left=0.16,right=0.97,top=0.96,bottom=0.06)
+yv=np.arange(len(cs2)); ax.barh(yv,cs2.deaths_per_100k,color=TEAL,height=0.55,zorder=3)
+medr=cs2.deaths_per_100k.median(); ax.axvline(medr,color='#c2cacd',linestyle=(0,(4,4)),linewidth=0.6,zorder=2)
+ax.text(medr,len(cs2)-0.1,f'Median, {medr:.1f}',fontsize=7.5,color='#8b9195',ha='center',va='bottom')
+ax.set_yticks(yv); ax.set_yticklabels(cs2.country,fontsize=TICK); ax.set_ylim(-0.9,len(cs2)+0.3)
+ax.set_xlabel('Deaths per 100,000 population (crude)',fontsize=AXT)
+ax.grid(axis='x',color=GRID,linewidth=0.5,zorder=0)
+for sp in ['top','right','left']: ax.spines[sp].set_visible(False)
+ax.tick_params(axis='y',length=0,labelsize=TICK); ax.tick_params(axis='x',length=2.5,labelsize=TICK)
+save(fig,'figureS1')
+print('Figures 1-3 + Supplementary S1 saved (PDF + 600 dpi PNG/TIFF)')

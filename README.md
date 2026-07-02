@@ -86,7 +86,7 @@ et al. (2026); discount-rate and income-elasticity sensitivities re-derive VSLY 
 ```
 scripts/   config.py, yll_lib.py, 01–06 pipeline scripts
 data/      vsly_derivation.csv, derived results, and raw/ (Eurostat extracts)
-output/    figure1-3 (PDF vector + 600 dpi PNG + TIFF), table1-2 (CSV), tableS3 (CSV), tables.xlsx (Tables S1-S8)
+output/    figure1-3 and figureS1 (PDF vector + 600 dpi PNG + TIFF), table1-2 (CSV), tableS3 (CSV), tables.xlsx (Tables S1-S8)
 ```
 
 ## License
