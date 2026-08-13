@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 6: Generate Figures 1-3 in a restrained, low-ink journal style (pastel palette,
+"""Step 6: Generate Figures 1-3 (Figure 1 = rank transition) and Supplementary Figures S1-S2 in a restrained, low-ink journal style (pastel palette,
 slim marks, minimal furniture). Exports vector PDF plus 600 dpi PNG and TIFF."""
 import os, numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg')
@@ -19,20 +19,28 @@ def save(fig,name):
     fig.savefig(os.path.join(_O,f'{name}.tiff'),bbox_inches='tight',facecolor='white',dpi=600,pil_kwargs={'compression':'tiff_lzw'})
     plt.close(fig)
 
-# ================= FIGURE 1 =================
-cs=pd.read_csv(os.path.join(_D,'country_results.csv')).sort_values('cost_per_capita')
-med=cs.cost_per_capita.median(); small=set(cs[cs.population<2_000_000].geo)
-cols=[PALE if r.geo in small else (TEAL if r.cost_per_capita>=med else GREY) for _,r in cs.iterrows()]
-fig,ax=plt.subplots(figsize=(6.4,9.0)); fig.subplots_adjust(left=0.16,right=0.97,top=0.95,bottom=0.06)
-yv=np.arange(len(cs)); ax.barh(yv,cs.cost_per_capita,color=cols,height=0.55,zorder=3)
-ax.axvline(med,color='#c2cacd',linestyle=(0,(4,4)),linewidth=0.6,zorder=2)
-ax.text(med,len(cs)-0.1,'Median, EUR 174',fontsize=7.5,color='#8b9195',ha='center',va='bottom')
-ax.set_yticks(yv); ax.set_yticklabels(cs.country,fontsize=TICK); ax.set_ylim(-0.9,len(cs)+0.3)
-ax.set_xlim(0,315); ax.set_xlabel('Per-capita VSLY burden, EUR',fontsize=AXT)
-ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x,_:f'{x:,.0f}'))
-ax.grid(axis='x',color=GRID,linewidth=0.5,zorder=0)
-for s in ['top','right','left']: ax.spines[s].set_visible(False)
-ax.tick_params(axis='y',length=0,labelsize=TICK); ax.tick_params(axis='x',length=2.5,labelsize=TICK)
+# ================= FIGURE 1: rank transition (deaths -> YLL -> VSLY burden) =================
+rk=pd.read_csv(os.path.join(_D,'table1_ranks.csv'))
+stages=['rank_deaths','rank_yll','rank_burden']; stage_labels=['Deaths','YLL','VSLY burden']
+fig,ax=plt.subplots(figsize=(6.8,5.6)); fig.subplots_adjust(left=0.20,right=0.80,top=0.90,bottom=0.10)
+xs=[0,1,2]
+for _,r in rk.iterrows():
+    n=r.Cancer.split(' (')[0]
+    ys=[r[s] for s in stages]
+    if 'Brain' in n: c,lw,z,fw=BRICK,2.0,6,'bold'
+    elif 'Bladder' in n: c,lw,z,fw=TEALLINE,1.3,5,'normal'
+    else: c,lw,z,fw='#b9c2c6',1.0,3,'normal'
+    ax.plot(xs,ys,color=c,linewidth=lw,zorder=z,solid_capstyle='round')
+    ax.scatter(xs,ys,s=16,color=c,zorder=z+1)
+    ax.text(-0.06,ys[0],f'{n}',fontsize=SMALL,ha='right',va='center',color=c if c!='#b9c2c6' else '#4a5256',fontweight=fw)
+    ax.text(2.06,ys[2],f'{n}',fontsize=SMALL,ha='left',va='center',color=c if c!='#b9c2c6' else '#4a5256',fontweight=fw)
+ax.set_xlim(-0.7,2.7); ax.set_ylim(9.6,0.4)
+ax.set_xticks(xs); ax.set_xticklabels(stage_labels,fontsize=AXT)
+ax.set_yticks(range(1,10)); ax.set_yticklabels([f'{i}' for i in range(1,10)],fontsize=TICK)
+ax.set_ylabel('Rank among the nine cancers (1 = largest)',fontsize=AXT)
+for s in ['top','right','left','bottom']: ax.spines[s].set_visible(False)
+ax.grid(axis='y',color=GRID,linewidth=0.5,zorder=0)
+ax.tick_params(length=0)
 save(fig,'figure1')
 
 # ================= FIGURE 2 =================
@@ -103,4 +111,21 @@ ax.grid(axis='x',color=GRID,linewidth=0.5,zorder=0)
 for sp in ['top','right','left']: ax.spines[sp].set_visible(False)
 ax.tick_params(axis='y',length=0,labelsize=TICK); ax.tick_params(axis='x',length=2.5,labelsize=TICK)
 save(fig,'figureS1')
-print('Figures 1-3 + Supplementary S1 saved (PDF + 600 dpi PNG/TIFF)')
+# ================= SUPPLEMENTARY FIGURE S2: per-capita VSLY burden =================
+cs=pd.read_csv(os.path.join(_D,'country_results.csv')).sort_values('cost_per_capita')
+med=cs.cost_per_capita.median(); small=set(cs[cs.population<2_000_000].geo)
+cols=[PALE if r.geo in small else (TEAL if r.cost_per_capita>=med else GREY) for _,r in cs.iterrows()]
+fig,ax=plt.subplots(figsize=(6.4,9.0)); fig.subplots_adjust(left=0.16,right=0.97,top=0.95,bottom=0.06)
+yv=np.arange(len(cs)); ax.barh(yv,cs.cost_per_capita,color=cols,height=0.55,zorder=3)
+ax.axvline(med,color='#c2cacd',linestyle=(0,(4,4)),linewidth=0.6,zorder=2)
+ax.text(med,len(cs)-0.1,'Median, EUR 174',fontsize=7.5,color='#8b9195',ha='center',va='bottom')
+ax.set_yticks(yv); ax.set_yticklabels(cs.country,fontsize=TICK); ax.set_ylim(-0.9,len(cs)+0.3)
+ax.set_xlim(0,315); ax.set_xlabel('VSLY burden per capita, EUR',fontsize=AXT)
+ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x,_:f'{x:,.0f}'))
+ax.grid(axis='x',color=GRID,linewidth=0.5,zorder=0)
+for s in ['top','right','left']: ax.spines[s].set_visible(False)
+ax.tick_params(axis='y',length=0,labelsize=TICK); ax.tick_params(axis='x',length=2.5,labelsize=TICK)
+save(fig,'figureS2')
+
+
+print('Figures 1-3 + Supplementary S1-S2 saved (PDF + 600 dpi PNG/TIFF)')

@@ -1,0 +1,153 @@
+{
+ "discounted_yll": {
+  "r": 0.03,
+  "brain_yll": 470905,
+  "brain_burden": 58283282480,
+  "bladder_burden": 41739024600,
+  "ratio": 1.4,
+  "brain_pct_vs_base": -31.8,
+  "ypd_rank_first": "Brain/CNS",
+  "nine": {
+   "Brain/CNS": {
+    "ypd": 13.8,
+    "burden": 58283282480
+   },
+   "Bladder": {
+    "ypd": 8.7,
+    "burden": 41739024600
+   },
+   "Pancreas": {
+    "ypd": 10.7,
+    "burden": 123988289600
+   },
+   "Lung": {
+    "ypd": 11.4,
+    "burden": 340617603000
+   },
+   "Colorectal": {
+    "ypd": 10.0,
+    "burden": 168037438800
+   },
+   "Stomach": {
+    "ypd": 10.8,
+    "burden": 60390603200
+   },
+   "Breast": {
+    "ypd": 10.9,
+    "burden": 120914303720
+   },
+   "Prostate": {
+    "ypd": 7.9,
+    "burden": 72846687440
+   },
+   "Melanoma": {
+    "ypd": 11.1,
+    "burden": 23481077200
+   }
+  }
+ },
+ "common_lifetable": {
+  "reference": "CH (highest observed national life expectancy)",
+  "brain_yll": 739137,
+  "brain_burden": 91235803840,
+  "bladder_burden": 55813053960,
+  "ratio": 1.63,
+  "brain_pct_vs_base": 6.8,
+  "yll_pct_vs_base": 7.3
+ },
+ "sex_specific_nine": {
+  "table": {
+   "Brain/CNS (C70-C72)": {
+    "deaths": 34103,
+    "yll": 676930,
+    "ypd": 19.8,
+    "burden": 83959734520
+   },
+   "Pancreas": {
+    "deaths": 91517,
+    "yll": 1251427,
+    "ypd": 13.7,
+    "burden": 158770638520
+   },
+   "Lung": {
+    "deaths": 240559,
+    "yll": 3485606,
+    "ypd": 14.5,
+    "burden": 432327484680
+   },
+   "Colorectal": {
+    "deaths": 138292,
+    "yll": 1750117,
+    "ypd": 12.7,
+    "burden": 213562734440
+   },
+   "Stomach": {
+    "deaths": 46794,
+    "yll": 648983,
+    "ypd": 13.9,
+    "burden": 77716923640
+   },
+   "Breast": {
+    "deaths": 88628,
+    "yll": 1398803,
+    "ypd": 15.8,
+    "burden": 175006673400
+   },
+   "Prostate": {
+    "deaths": 71984,
+    "yll": 626119,
+    "ypd": 8.7,
+    "burden": 79749469520
+   },
+   "Melanoma": {
+    "deaths": 16467,
+    "yll": 244468,
+    "ypd": 14.8,
+    "burden": 31313801720
+   },
+   "Bladder": {
+    "deaths": 39814,
+    "yll": 408758,
+    "ypd": 10.3,
+    "burden": 49141961920
+   }
+  },
+  "ypd_rank_first": "Brain/CNS (C70-C72)",
+  "brain_pct_vs_base": -1.7
+ },
+ "fractional_annuity": {
+  "brain_burden": 85561459354,
+  "pct_vs_base": 0.19
+ },
+ "multiyear": {
+  "per_year": {
+   "2021": {
+    "deaths": 33005,
+    "yll": 674218,
+    "burden": 83465473720,
+    "n_geo": 31
+   },
+   "2022": {
+    "deaths": 33922,
+    "yll": 691928,
+    "burden": 85923428520,
+    "n_geo": 31
+   },
+   "2023": {
+    "deaths": 34103,
+    "yll": 688800,
+    "burden": 85400032240,
+    "n_geo": 31
+   }
+  },
+  "mean_burden": 84929644826,
+  "mean_pct_vs_2023": -0.6
+ },
+ "oecd2025": {
+  "popweighted_vsl_used_eur": 2992227,
+  "eu_base_vsl_usd_ppp2022_million": 8.4,
+  "ci_95": "7.0-9.8",
+  "recommended_income_elasticity": 1.0,
+  "note": "Proportional rescaling of the valuation layer changes all totals by the same factor and leaves cross-cancer ratios and ranks unchanged."
+ }
+}

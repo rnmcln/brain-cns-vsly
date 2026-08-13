@@ -39,8 +39,11 @@ death count, YLL per death, and average VSLY per YLL.
 - Among nine cancers recomputed under the same framework, brain/CNS has the **youngest mean age at
   death and the highest YLL per death**, though its total burden is smaller than lung, colorectal,
   breast, and pancreatic cancer.
-- The brain-to-bladder ratio is stable (about 1.6–1.7) across sex-specific YLL, discount rate
-  (0%/1.5%/5%), VSL income elasticity (0.8/1.0/1.2), midpoint choice, and uniform-VSLY scenarios.
+- Among the nine cancers, brain/CNS ranks eighth by deaths, sixth by YLL and burden, and first by YLL
+  per death in every scenario; the brain-to-bladder ratio spans 1.40 (consistently discounted life
+  years) to 1.70 across sex-specific YLL, a common reference life table, discount rate (0%/1.5%/5%),
+  VSL income elasticity (0.8/1.0/1.2), midpoint choice, uniform-VSLY, fractional-annuity, and
+  2021–2023 multi-year scenarios.
 
 The result is a measurement contribution: it shows the relative burden changes substantially when
 premature mortality is valued explicitly. It does not, by itself, establish that resource allocation
@@ -54,12 +57,13 @@ Python 3.10+. `pip install -r requirements.txt`.
 
 Run in order from `scripts/`. Step 1 requires internet; steps 2–6 run offline from cached data.
 
-1. `01_fetch_data.py` — fetch mortality (brain, bladder, seven other cancers), life tables, median age, GDP per capita
+1. `01_fetch_data.py` — fetch mortality (brain, bladder, seven other cancers; sex-specific; 2021–2023), life tables, median age, GDP per capita
 2. `02_compute_yll.py` — brain/CNS YLL (base case: combined-sex, standard midpoints)
 3. `03_compute_burden.py` — apply country VSLY, compute burden
 4. `04_sensitivity.py` — recompute comparators, sensitivity analyses, Shapley decomposition
-5. `05_generate_tables.py` — Tables 1–2 and Supplementary Tables S1–S8
-6. `06_generate_figures.py` — Figures 1–3
+5. `07_extended_sensitivities.py` — discounted life years, common reference life table, sex-specific nine-cancer comparison, fractional annuity, 2021–2023 mortality, rank table
+6. `05_generate_tables.py` — Tables 1–2 and Supplementary Tables S1–S11
+7. `06_generate_figures.py` — Figures 1–3 (Figure 1 = rank transition) and Supplementary Figures S1–S2
 
 `config.py` holds shared constants; `yll_lib.py` holds the YLL functions. To verify reproducibility,
 re-run steps 2–6 and confirm the printed totals.
@@ -86,7 +90,7 @@ et al. (2026); discount-rate and income-elasticity sensitivities re-derive VSLY 
 ```
 scripts/   config.py, yll_lib.py, 01–06 pipeline scripts
 data/      vsly_derivation.csv, derived results, and raw/ (Eurostat extracts)
-output/    figure1-3 and figureS1 (PDF vector + 600 dpi PNG + TIFF), table1-2 (CSV), tableS3 (CSV), tables.xlsx (Tables S1-S8)
+output/    figure1-3 and figureS1-S2 (PDF vector + 600 dpi PNG + TIFF), table1-2 (CSV), tableS3/S9 (CSV), tables.xlsx (Tables S1-S11)
 ```
 
 ## License

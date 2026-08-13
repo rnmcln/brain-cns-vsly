@@ -33,3 +33,17 @@ md[md[gc].isin(COUNTRIES)][[gc,YEAR]].rename(columns={gc:'geo',YEAR:'median_age'
 g = eurostat.get_data_df('nama_10_pc', filter_pars={'na_item':'B1GQ','unit':'CP_EUR_HAB'})
 g[g[gc].isin(COUNTRIES)][[gc,YEAR]].rename(columns={gc:'geo',YEAR:'gdp_pc'}).dropna().to_csv(f'{DATA}/raw_gdp_pc.csv', index=False)
 print('Done. Extraction date:', datetime.date.today().isoformat())
+
+# --- Revision additions (August 2026): sex-specific comparator mortality and brain 2021-2023 ---
+print('Fetching sex-specific mortality for eight comparator cancers...')
+codes = dict(CANCER_CODES); codes['Bladder'] = 'C67'
+frames = []
+for name, code in codes.items():
+    d = eurostat.get_data_df('hlth_cd_aro', filter_pars={'icd10': code, 'unit': 'NR', 'resid': 'TOT_IN'})
+    dd = d[(d[gc].isin(COUNTRIES)) & (d['age'].isin(AG)) & (d['sex'].isin(['M','F','T']))][[gc,'sex','age',YEAR]].rename(columns={gc:'geo',YEAR:'deaths'})
+    dd['cancer'] = name; dd['code'] = code; frames.append(dd)
+pd.concat(frames).to_csv(f'{DATA}/raw_multicancer_bysex.csv', index=False)
+print('Fetching brain/CNS mortality 2021-2023...')
+d = eurostat.get_data_df('hlth_cd_aro', filter_pars={'icd10':'C70-C72','sex':'T','unit':'NR','resid':'TOT_IN'})
+d[(d[gc].isin(COUNTRIES)) & (d['age'].isin(AG))][[gc,'age','2021','2022','2023']].rename(columns={gc:'geo'}).to_csv(f'{DATA}/raw_brain_multiyear.csv', index=False)
+print('Revision fetch done.')
