@@ -10,11 +10,10 @@ NAMES = {'AT':'Austria','BE':'Belgium','BG':'Bulgaria','CZ':'Czechia','HR':'Croa
  'NL':'Netherlands','NO':'Norway','PL':'Poland','PT':'Portugal','RO':'Romania','RS':'Serbia','SI':'Slovenia',
  'SK':'Slovakia','ES':'Spain','SE':'Sweden','CH':'Switzerland'}
 
-# Eurostat 1 January 2023 populations
-POP = {'AT':9104772,'BE':11686140,'BG':6447710,'CZ':10827529,'HR':3850894,'CY':920701,'DK':5932654,
- 'EE':1365884,'FI':5563970,'FR':68042591,'DE':84482267,'EL':10394055,'HU':9597085,'IS':383726,'IE':5194336,
- 'IT':58850717,'LV':1883008,'LT':2857279,'LU':660809,'MT':542051,'NL':17811291,'NO':5488984,'PL':36753736,
- 'PT':10467366,'RO':19051562,'RS':6641197,'SI':2116972,'SK':5428792,'ES':48059777,'SE':10521556,'CH':8815838}
+# Population on 1 January 2023 (Eurostat demo_pjan, extracted 29 October 2026; includes census revisions)
+import os as _os, csv as _csv
+_P = _os.path.join(_os.path.dirname(__file__), '..', 'data', 'raw', 'raw_population_2023.csv')
+POP = {r['geo']: int(r['population']) for r in _csv.DictReader(open(_P))}
 
 AGE_BANDS = ['Y_LT1','Y1-4','Y5-9','Y10-14','Y15-19','Y20-24','Y25-29','Y30-34','Y35-39','Y40-44','Y45-49',
  'Y50-54','Y55-59','Y60-64','Y65-69','Y70-74','Y75-79','Y80-84','Y85-89','Y90-94','Y_GE95']
@@ -28,7 +27,27 @@ MIDPOINTS_INTEGER = {'Y_LT1':0.5,'Y1-4':2.5,'Y5-9':7,'Y10-14':12,'Y15-19':17,'Y2
  'Y70-74':72,'Y75-79':77,'Y80-84':82,'Y85-89':87,'Y90-94':92,'Y_GE95':97}
 
 DISCOUNT_RATE = 0.03
-CANCER_CODES = {'Pancreas':'C25','Lung':'C33_C34','Colorectal':'C18-C21','Stomach':'C16',
-                'Breast':'C50','Prostate':'C61','Melanoma':'C43'}
 # External reference: bladder as published by Bencina et al. (2026), Table 1 (32 countries incl. UK, 2024)
 BENCINA_PUBLISHED_32 = {'deaths':44275,'yll':235720,'burden':28472904556}
+
+# All site-specific malignant-neoplasm categories of the Eurostat
+# shortlist available in hlth_cd_aro. Inclusion: every mutually exclusive site-specific category
+# whose union with the residual category equals C00-C97. Excluded: the residual category
+# 'other malignant neoplasms' (C_OTH, remainder of C00-C97) and aggregate/overlapping codes.
+ALL_SITES = {
+ 'C00-C14':'Lip, oral cavity and pharynx', 'C15':'Oesophagus', 'C16':'Stomach',
+ 'C18-C21':'Colorectum and anus', 'C22':'Liver and intrahepatic bile ducts', 'C25':'Pancreas',
+ 'C32':'Larynx', 'C33_C34':'Trachea, bronchus and lung', 'C43':'Melanoma of skin', 'C50':'Breast',
+ 'C53':'Cervix uteri', 'C54_C55':'Other parts of uterus', 'C56':'Ovary', 'C61':'Prostate',
+ 'C64':'Kidney, except renal pelvis', 'C67':'Bladder', 'C70-C72':'Brain and other CNS',
+ 'C73':'Thyroid', 'C81-C86':'Hodgkin disease and lymphomas',
+ 'C88_C90_C96':'Other lymphoid, haematopoietic and related tissue', 'C91-C95':'Leukaemia'}
+RESIDUAL_CODE = 'C_OTH'
+SHORT = {'C00-C14':'Lip, oral cavity, pharynx','C15':'Oesophagus','C16':'Stomach','C18-C21':'Colorectum',
+ 'C22':'Liver','C25':'Pancreas','C32':'Larynx','C33_C34':'Lung','C43':'Melanoma','C50':'Breast',
+ 'C53':'Cervix uteri','C54_C55':'Uterus, other parts','C56':'Ovary','C61':'Prostate','C64':'Kidney',
+ 'C67':'Bladder','C70-C72':'Brain and other CNS','C73':'Thyroid','C81-C86':'Lymphomas',
+ 'C88_C90_C96':'Myeloma and other lymphoid','C91-C95':'Leukaemia','C_OTH':'Other malignant neoplasms'}
+
+# Display form of Eurostat codes
+CODE_DISPLAY = {'C33_C34':'C33-C34','C54_C55':'C54-C55','C88_C90_C96':'C88, C90, C96','C_OTH':'Other C00-C97'}

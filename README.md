@@ -1,99 +1,81 @@
-# Value of a statistical life year (VSLY) burden of brain and CNS cancer mortality in Europe
+# Years of life lost and VSLY-valued mortality burden of brain and other CNS cancers in Europe
 
-Analysis code and data for a study estimating the VSLY-based mortality burden of brain and
-central nervous system (CNS) cancers (ICD-10: C70–C72) across 31 European countries, with a
-method-matched comparison against bladder cancer and seven other cancers. All quantities are
-computed from public Eurostat data using a single, transparent pipeline.
+Analysis code and data for the study "Brain and other central nervous system cancers cause
+comparatively few deaths but among the most years of life lost per death in Europe: a comparison
+of 21 cancer sites" (Lawson McLean A, Senft C, McLean CW).
 
-## Summary of the work
+Author: Aaron Lawson McLean, Department of Neurosurgery, Jena University Hospital, Friedrich
+Schiller University Jena, Germany.
 
-**Question.** Incidence, survival, and direct-expenditure metrics convey the burden of
-low-incidence, high-premature-mortality cancers incompletely. This analysis values premature
-mortality explicitly, using the value of a statistical life year (VSLY) framework, and asks how
-the relative burden of brain and CNS cancers changes under that lens.
+## Summary
 
-**Data.** Age-specific cause-of-death counts (Eurostat `hlth_cd_aro`, 2023), single-year period
-life tables by sex (`demo_mlexpec`), general-population median age (`demo_pjanind`), and GDP per
-capita (`nama_10_pc`), for 31 European countries. Country-specific VSLY values are those published
-by Bencina et al. (*J Cancer Policy* 2026;48:100728), derived from national value of a statistical
-life (VSL) at a 3% discount rate. Data extracted 1 July 2026; 2023 is the most recent year with
-complete coverage (2024 covered only 16 countries at extraction). The United Kingdom is excluded
-because Eurostat C70–C72 data end in 2018.
+The study measures the mortality burden of malignant neoplasms of the brain and other CNS sites
+(ICD-10 C70-C72) in 31 European countries in 2023 as years of life lost (YLL) and compares it with
+all 21 site-specific cancer categories of the European cause-of-death shortlist, using one method
+for every site. YLL are expressed in monetary terms with the country-specific values of a
+statistical life year (VSLY) published by Bencina et al. (J Cancer Policy 2026;48:100728).
 
-**Method.** Years of life lost (YLL) are computed as undiscounted remaining life expectancy at the
-standard five-year age-band midpoint, multiplied by deaths, summed by country. VSLY-based burden is
-YLL × country VSLY. To keep cross-cancer comparisons method-matched and reproducible, bladder cancer
-and seven other cancers are recomputed under the identical pipeline for 2023 rather than taken from
-published totals. A Shapley decomposition partitions the brain/CNS versus bladder difference into
-death count, YLL per death, and average VSLY per YLL.
-
-**Key results.**
-
-- Brain/CNS: 34,103 deaths, 688,800 YLL, VSLY burden **EUR 85.4 billion** (2023, 31 countries).
-- Mean age at death 66.1 years; 40.7% of deaths but 64.6% of YLL and 64.7% of the burden before age 65.
-- Recomputed identically, this is **about 1.6 times** the bladder cancer burden (EUR 52.0 billion),
-  reflecting a mean age at death ~13 years younger and ~1.9 times the YLL per death, partly offset by
-  fewer deaths. The published Bencina bladder estimate (EUR 28.5 billion) is lower because its YLL per
-  death (5.3) is about half the undiscounted remaining life expectancy used here; recomputation removes
-  this incompatibility.
-- Among nine cancers recomputed under the same framework, brain/CNS has the **youngest mean age at
-  death and the highest YLL per death**, though its total burden is smaller than lung, colorectal,
-  breast, and pancreatic cancer.
-- Among the nine cancers, brain/CNS ranks eighth by deaths, sixth by YLL and burden, and first by YLL
-  per death in every scenario; the brain-to-bladder ratio spans 1.40 (consistently discounted life
-  years) to 1.70 across sex-specific YLL, a common reference life table, discount rate (0%/1.5%/5%),
-  VSL income elasticity (0.8/1.0/1.2), midpoint choice, uniform-VSLY, fractional-annuity, and
-  2021–2023 multi-year scenarios.
-
-The result is a measurement contribution: it shows the relative burden changes substantially when
-premature mortality is valued explicitly. It does not, by itself, establish that resource allocation
-across cancers is disproportionate.
+Main results (base case): brain and other CNS cancers caused 34,103 deaths (rank 10 of 21) and
+688,800 YLL (rank 7); YLL per death was 20.2 (rank 1), followed by cervical cancer (19.9). The
+VSLY-valued burden was EUR 85.4 billion (EUR 58.3 billion with discounted life years).
 
 ## Requirements
 
-Python 3.10+. `pip install -r requirements.txt`.
+Python 3.10 or later; `pip install -r requirements.txt`. Steps 2-8 of this release were run with
+Python 3.13.18, pandas 3.0.5, numpy 2.5.3, matplotlib 3.11.2 and openpyxl 3.1.5; the 29 October 2026
+extraction used eurostat 1.1.1.
 
 ## Pipeline
 
-Run in order from `scripts/`. Step 1 requires internet; steps 2–6 run offline from cached data.
+Run from `scripts/` in this order. Step 1 needs internet access; all later steps run offline from
+the archived extracts in `data/raw/` and are deterministic.
 
-1. `01_fetch_data.py` — fetch mortality (brain, bladder, seven other cancers; sex-specific; 2021–2023), life tables, median age, GDP per capita
-2. `02_compute_yll.py` — brain/CNS YLL (base case: combined-sex, standard midpoints)
-3. `03_compute_burden.py` — apply country VSLY, compute burden
-4. `04_sensitivity.py` — recompute comparators, sensitivity analyses, Shapley decomposition
-5. `07_extended_sensitivities.py` — discounted life years, common reference life table, sex-specific nine-cancer comparison, fractional annuity, 2021–2023 mortality, rank table
-6. `05_generate_tables.py` — Tables 1–2 and Supplementary Tables S1–S11
-7. `06_generate_figures.py` — Figures 1–3 (Figure 1 = rank transition) and Supplementary Figures S1–S2
-
-`config.py` holds shared constants; `yll_lib.py` holds the YLL functions. To verify reproducibility,
-re-run steps 2–6 and confirm the printed totals.
-
-## VSLY derivation
-
-For each country *i*: `VSLY_i = VSL_i / A_i`, with annuity-due factor
-`A_i = sum_{t=0}^{T_i} (1+r)^{-t}`, `r = 0.03`, and `T_i` the remaining life expectancy at the
-general-population median age, rounded to the nearest whole year (round-half-to-even) before computing
-`A_i` (e.g. T = 40.2 → 40 → A = 24.11; T = 44.5 → 44 → A = 25.25). Base-case values follow Bencina
-et al. (2026); discount-rate and income-elasticity sensitivities re-derive VSLY from national VSL.
-
-## Data sources
-
-| Dataset | Eurostat code | Use |
+| Step | Script | Output |
 |---|---|---|
-| Cause-of-death mortality, by sex and age | `hlth_cd_aro` | deaths (C70–C72; C67; seven other cancers) |
-| Period life tables, by sex and single year of age | `demo_mlexpec` | remaining life expectancy |
-| Population structure indicators (median age) | `demo_pjanind` | VSLY annuitisation base |
-| GDP per capita, current prices | `nama_10_pc` | income-elasticity sensitivity |
+| 1 | `01_fetch_data.py` | Eurostat extracts in `data/raw/` |
+| 2 | `02_compute_yll.py` | `data/yll_detail.csv` (brain/CNS YLL by country and age group) |
+| 3 | `03_compute_burden.py` | `data/vsly_derivation.csv`, `data/country_results.csv` |
+| 4 | `04_sensitivity.py` | `data/bladder_results.csv`, `data/final_results.json` (bladder comparator, brain/CNS sensitivity analyses, Shapley decomposition) |
+| 5 | `07_extended_sensitivities.py` | `data/extended_sensitivities.json` (discounted life years and common life table for brain/CNS and bladder, unrounded annuity, 2021-2023 mortality) |
+| 6 | `08_all_sites.py` | `data/allsites_base.csv`, `data/allsites_scenarios.csv`, `data/allsites_summary.json` (21 cancer sites, all scenarios) |
+| 7 | `05_generate_tables.py` | `output/table1-3.csv`, `output/tableS1-S10.csv`, `output/tables.xlsx` |
+| 8 | `06_generate_figures.py` | `output/figure1-2`, `output/figureS1-S2` (PDF, SVG, 600 dpi PNG and TIFF) |
 
-## Repository structure
+To verify reproducibility, delete the derived files in `data/` (everything except `data/raw/`) and `output/`, re-run steps 2-8 and compare with the released files.
+The manuscript text is not generated by the pipeline.
 
-```
-scripts/   config.py, yll_lib.py, 01–06 pipeline scripts
-data/      vsly_derivation.csv, derived results, and raw/ (Eurostat extracts)
-output/    figure1-3 and figureS1-S2 (PDF vector + 600 dpi PNG + TIFF), table1-2 (CSV), tableS3/S9 (CSV), tables.xlsx (Tables S1-S11)
-```
+## Data
 
-## License
+| Dataset | Eurostat code | Use | Extracted |
+|---|---|---|---|
+| Causes of death by age and sex | `hlth_cd_aro` | deaths, 2023 (and brain/CNS 2021-2022) | 1 July, 12-13 August and 29 October 2026 |
+| Life tables by single year of age and sex | `demo_mlexpec` | remaining life expectancy | 1 July 2026 |
+| Population structure indicators | `demo_pjanind` | median age (VSLY annuity) | 1 July 2026 |
+| Population on 1 January | `demo_pjan` | crude and per-capita rates | 29 October 2026 |
+| GDP per capita, current prices | `nama_10_pc` | income-elasticity scenario | 1 July 2026 |
 
-- Data: Eurostat open data (CC BY 4.0).
-- Code: MIT License (see `LICENSE`).
+`data/raw/vsly_bencina2026.csv` holds the published VSLY values (Bencina et al., Table 1, 2024 euros);
+`data/vsly_derivation.csv` adds median age, remaining life expectancy, annuity factor and reconstructed VSL. The 21 cancer categories
+and the residual category are defined in `scripts/config.py`; together they account for all deaths
+from malignant neoplasms (C00-C97). `data/raw/coverage_2024_check.csv` records which countries had
+2024 mortality data at the last extraction.
+
+## Methods in brief
+
+- YLL: remaining period life expectancy at the age-group midpoint (national life table, both sexes),
+  undiscounted, summed over deaths; country YLL rounded to integers before valuation.
+- VSLY: the published country values of Bencina et al. (2026), used unchanged in the base case
+  (`data/raw/vsly_bencina2026.csv`). For the valuation scenarios, national VSL is reconstructed as
+  VSLY x A, with A = sum over t = 0..T of 1.03^-t and T the remaining life expectancy at the 2023
+  national median age, interpolated from the 2023 life table and rounded to whole years
+  (`data/vsly_derivation.csv`, written by step 3).
+- Scenarios: discounted life years (3%), sex-specific life tables, common reference life table
+  (Switzerland), integer midpoints, uniform VSLY, valuation per death with national VSL, annuity
+  discount rates 0%, 1.5% and 5%, VSL income elasticity 0.8, 1.0 and 1.2, unrounded annuity
+  horizon, mortality years 2021-2022.
+- Shapley decomposition: exact, averaged over all 3! orders of the three factors (deaths, YLL per
+  death, average VSLY per YLL).
+
+## Licence
+
+Data: Eurostat open data (CC BY 4.0). Code: MIT Licence (see `LICENSE`).

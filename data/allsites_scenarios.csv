@@ -1,0 +1,274 @@
+scenario,label,code,site,deaths,yll,yll_per_death,burden_eur,rank_yll,rank_yll_per_death,rank_burden_eur,rank_deaths
+base,Base case,C00-C14,"Lip, oral cavity, pharynx",28442,485440,17.067716756908798,58571619680.0,10,3,10,12
+base,Base case,C15,Oesophagus,24346,384626,15.798324160026288,50610049160.0,14,4,13,15
+base,Base case,C16,Stomach,46794,670958,14.338547677052613,80255996680.0,8,11,8,7
+base,Base case,C18-C21,Colorectum,138292,1794774,12.978147687501808,218714922120.0,2,18,2,2
+base,Base case,C22,Liver,49695,717285,14.433745849683067,88658146000.0,5,10,5,6
+base,Base case,C25,Pancreas,91517,1272010,13.899166275118285,161257114240.0,4,12,4,3
+base,Base case,C32,Larynx,10212,159703,15.638758323540932,17960036680.0,20,5,20,19
+base,Base case,C33_C34,Lung,240559,3604782,14.985022385360764,445912542320.0,1,8,1,1
+base,Base case,C43,Melanoma,16467,250143,15.190562944069958,32028229560.0,18,7,16,18
+base,Base case,C50,Breast,88628,1310175,14.782856433632713,164075570120.0,3,9,3,4
+base,Base case,C53,Cervix uteri,9323,185734,19.922128070363616,21479896880.0,19,2,19,20
+base,Base case,C54_C55,"Uterus, other parts",18497,254026,13.733362166837866,30797244720.0,16,13,18,17
+base,Base case,C56,Ovary,26030,406719,15.625009604302727,50498159680.0,13,6,14,13
+base,Base case,C61,Prostate,71984,694335,9.645685152256057,88330430040.0,6,21,6,5
+base,Base case,C64,Kidney,25721,348416,13.545974106761012,42740483240.0,15,14,15,14
+base,Base case,C67,Bladder,39814,433345,10.88423670065806,51979504120.0,12,20,12,8
+base,Base case,C70-C72,Brain and other CNS,34103,688800,20.19763657156262,85400032240.0,7,1,7,10
+base,Base case,C73,Thyroid,3651,48052,13.16132566420159,5945844080.0,21,17,21,21
+base,Base case,C81-C86,Lymphomas,32920,438757,13.327976913730256,55364782120.0,11,16,11,11
+base,Base case,C88_C90_C96,Myeloma and other lymphoid,21487,250800,11.672173872574115,31599295200.0,17,19,17,16
+base,Base case,C91-C95,Leukaemia,39788,534293,13.428496028953454,66872605800.0,9,15,9,9
+discounted_ly,Remaining life years discounted at 3%,C00-C14,"Lip, oral cavity, pharynx",28442,357256,12.560860698966318,43190229840.0,10,3,10,12
+discounted_ly,Remaining life years discounted at 3%,C15,Oesophagus,24346,288879,11.86556313152058,38100235080.0,14,4,13,15
+discounted_ly,Remaining life years discounted at 3%,C16,Stomach,46794,505234,10.796982519126384,60390603200.0,7,11,7,7
+discounted_ly,Remaining life years discounted at 3%,C18-C21,Colorectum,138292,1380234,9.980577329129668,168037438800.0,2,17,2,2
+discounted_ly,Remaining life years discounted at 3%,C22,Liver,49695,546402,10.995110172049502,67584489840.0,6,9,6,6
+discounted_ly,Remaining life years discounted at 3%,C25,Pancreas,91517,976624,10.671503655058624,123988289600.0,3,12,3,3
+discounted_ly,Remaining life years discounted at 3%,C32,Larynx,10212,120875,11.83656482569526,13601023320.0,20,5,20,19
+discounted_ly,Remaining life years discounted at 3%,C33_C34,Lung,240559,2752796,11.443329910749545,340617603000.0,1,7,1,1
+discounted_ly,Remaining life years discounted at 3%,C43,Melanoma,16467,183230,11.127102690228943,23481077200.0,18,8,18,18
+discounted_ly,Remaining life years discounted at 3%,C50,Breast,88628,964839,10.88639030554678,120914303720.0,4,10,4,4
+discounted_ly,Remaining life years discounted at 3%,C53,Cervix uteri,9323,128947,13.831062962565698,14847250720.0,19,1,19,20
+discounted_ly,Remaining life years discounted at 3%,C54_C55,"Uterus, other parts",18497,194306,10.504730496837325,23553504200.0,17,13,17,17
+discounted_ly,Remaining life years discounted at 3%,C56,Ovary,26030,302251,11.611640414905878,37613804400.0,13,6,14,13
+discounted_ly,Remaining life years discounted at 3%,C61,Prostate,71984,572244,7.9495999110913536,72846687440.0,5,21,5,5
+discounted_ly,Remaining life years discounted at 3%,C64,Kidney,25721,265956,10.340033435714007,32681757080.0,15,14,15,14
+discounted_ly,Remaining life years discounted at 3%,C67,Bladder,39814,347822,8.736173205405134,41739024600.0,11,20,12,8
+discounted_ly,Remaining life years discounted at 3%,C70-C72,Brain and other CNS,34103,470905,13.808315983931033,58283282480.0,8,2,8,10
+discounted_ly,Remaining life years discounted at 3%,C73,Thyroid,3651,37030,10.142426732402082,4589892880.0,21,15,21,21
+discounted_ly,Remaining life years discounted at 3%,C81-C86,Lymphomas,32920,331841,10.080224787363305,42086883040.0,12,16,11,11
+discounted_ly,Remaining life years discounted at 3%,C88_C90_C96,Myeloma and other lymphoid,21487,198956,9.25936612835668,25105159640.0,16,19,16,16
+discounted_ly,Remaining life years discounted at 3%,C91-C95,Leukaemia,39788,395845,9.948853925806777,49737793480.0,9,18,9,9
+sex_specific,Sex-specific mortality and life tables,C00-C14,"Lip, oral cavity, pharynx",28442,458906,16.134800646930596,55521765400.0,10,4,10,12
+sex_specific,Sex-specific mortality and life tables,C15,Oesophagus,24346,363027,14.911155836687751,47889969800.0,14,6,14,15
+sex_specific,Sex-specific mortality and life tables,C16,Stomach,46794,648983,13.868936188400223,77716923640.0,7,11,8,7
+sex_specific,Sex-specific mortality and life tables,C18-C21,Colorectum,138292,1750117,12.655229514360917,213562734440.0,2,18,2,2
+sex_specific,Sex-specific mortality and life tables,C22,Liver,49695,686908,13.822477110373278,85009677160.0,5,12,5,6
+sex_specific,Sex-specific mortality and life tables,C25,Pancreas,91517,1251426,13.674246314892315,158770468320.0,4,13,4,3
+sex_specific,Sex-specific mortality and life tables,C32,Larynx,10212,147321,14.42626321974148,16616347240.0,20,10,20,19
+sex_specific,Sex-specific mortality and life tables,C33_C34,Lung,240559,3485606,14.489609617599008,432327484680.0,1,9,1,1
+sex_specific,Sex-specific mortality and life tables,C43,Melanoma,16467,244468,14.84593429282808,31313801720.0,18,7,17,18
+sex_specific,Sex-specific mortality and life tables,C50,Breast,88628,1398803,15.782856433632713,175006673400.0,3,5,3,4
+sex_specific,Sex-specific mortality and life tables,C53,Cervix uteri,9323,199607,21.41016840072938,23032938760.0,19,1,19,20
+sex_specific,Sex-specific mortality and life tables,C54_C55,"Uterus, other parts",18497,272458,14.729848083472996,33000842520.0,16,8,16,17
+sex_specific,Sex-specific mortality and life tables,C56,Ovary,26030,436302,16.76150595466769,54101989200.0,11,3,11,13
+sex_specific,Sex-specific mortality and life tables,C61,Prostate,71984,626119,8.698030117803956,79749469520.0,8,21,7,5
+sex_specific,Sex-specific mortality and life tables,C64,Kidney,25721,334372,12.999961121262782,41057794960.0,15,17,15,14
+sex_specific,Sex-specific mortality and life tables,C67,Bladder,39814,408758,10.266690109006882,49141961920.0,13,20,13,8
+sex_specific,Sex-specific mortality and life tables,C70-C72,Brain and other CNS,34103,676932,19.849631997185,83960002240.0,6,2,6,10
+sex_specific,Sex-specific mortality and life tables,C73,Thyroid,3651,47920,13.125171185976445,5927093560.0,21,14,21,21
+sex_specific,Sex-specific mortality and life tables,C81-C86,Lymphomas,32920,428276,13.009599027946537,54049020200.0,12,16,12,11
+sex_specific,Sex-specific mortality and life tables,C88_C90_C96,Myeloma and other lymphoid,21487,245492,11.425140782798902,30922988480.0,17,19,18,16
+sex_specific,Sex-specific mortality and life tables,C91-C95,Leukaemia,39788,522073,13.121368251734191,65352461280.0,9,15,9,9
+common_lt,Common reference life table (Switzerland),C00-C14,"Lip, oral cavity, pharynx",28442,532076,18.707404542577876,63785258760.0,10,3,10,12
+common_lt,Common reference life table (Switzerland),C15,Oesophagus,24346,415094,17.049782305101456,54506449720.0,14,5,13,15
+common_lt,Common reference life table (Switzerland),C16,Stomach,46794,728843,15.575565243407274,86715925720.0,8,10,8,7
+common_lt,Common reference life table (Switzerland),C18-C21,Colorectum,138292,1944931,14.06394440748561,235720223280.0,2,18,2,2
+common_lt,Common reference life table (Switzerland),C22,Liver,49695,765567,15.405312405674616,94324350560.0,5,11,6,6
+common_lt,Common reference life table (Switzerland),C25,Pancreas,91517,1366143,14.927751128205689,172721050240.0,4,12,4,3
+common_lt,Common reference life table (Switzerland),C32,Larynx,10212,176768,17.309831570701135,19718939600.0,20,4,20,19
+common_lt,Common reference life table (Switzerland),C33_C34,Lung,240559,3907818,16.24473829704979,481055394160.0,1,8,1,1
+common_lt,Common reference life table (Switzerland),C43,Melanoma,16467,268913,16.33041841258274,34293276000.0,18,7,16,18
+common_lt,Common reference life table (Switzerland),C50,Breast,88628,1411097,15.921571061064224,175933913800.0,3,9,3,4
+common_lt,Common reference life table (Switzerland),C53,Cervix uteri,9323,207250,22.22996889413279,23711897840.0,19,1,19,20
+common_lt,Common reference life table (Switzerland),C54_C55,"Uterus, other parts",18497,273868,14.806076661080175,33033227440.0,16,13,18,17
+common_lt,Common reference life table (Switzerland),C56,Ovary,26030,440364,16.917556665386094,54410684160.0,13,6,14,13
+common_lt,Common reference life table (Switzerland),C61,Prostate,71984,748936,10.404200933540787,94997340680.0,6,21,5,5
+common_lt,Common reference life table (Switzerland),C64,Kidney,25721,377578,14.679755841530268,46099281800.0,15,14,15,14
+common_lt,Common reference life table (Switzerland),C67,Bladder,39814,467859,11.75111769729241,55813053960.0,12,20,12,8
+common_lt,Common reference life table (Switzerland),C70-C72,Brain and other CNS,34103,739137,21.673665073453947,91235803840.0,7,2,7,10
+common_lt,Common reference life table (Switzerland),C73,Thyroid,3651,51764,14.178033415502602,6383809160.0,21,17,21,21
+common_lt,Common reference life table (Switzerland),C81-C86,Lymphomas,32920,468795,14.24043134872418,59062488440.0,11,16,11,11
+common_lt,Common reference life table (Switzerland),C88_C90_C96,Myeloma and other lymphoid,21487,268915,12.515241774095966,33795995760.0,17,19,17,16
+common_lt,Common reference life table (Switzerland),C91-C95,Leukaemia,39788,570237,14.331883985121141,71215947880.0,9,15,9,9
+integer_mid,Age-group midpoints rounded down to whole years,C00-C14,"Lip, oral cavity, pharynx",28442,495384,17.41734055270375,59783965320.0,10,3,10,12
+integer_mid,Age-group midpoints rounded down to whole years,C15,Oesophagus,24346,393033,16.143637558531175,51727034960.0,14,4,13,15
+integer_mid,Age-group midpoints rounded down to whole years,C16,Stomach,46794,686027,14.660576142240458,82066820720.0,8,11,8,7
+integer_mid,Age-group midpoints rounded down to whole years,C18-C21,Colorectum,138292,1837162,13.28465854857837,223905894240.0,2,18,2,2
+integer_mid,Age-group midpoints rounded down to whole years,C22,Liver,49695,733806,14.766193782070632,90713960520.0,5,10,6,6
+integer_mid,Age-group midpoints rounded down to whole years,C25,Pancreas,91517,1301902,14.225794114754637,165078982840.0,4,12,4,3
+integer_mid,Age-group midpoints rounded down to whole years,C32,Larynx,10212,163201,15.98129651390521,18356806000.0,20,5,20,19
+integer_mid,Age-group midpoints rounded down to whole years,C33_C34,Lung,240559,3686843,15.326148678702522,456121293800.0,1,8,1,1
+integer_mid,Age-group midpoints rounded down to whole years,C43,Melanoma,16467,255477,15.514483512479504,32716400600.0,18,7,16,18
+integer_mid,Age-group midpoints rounded down to whole years,C50,Breast,88628,1338153,15.0985354515503,167607410560.0,3,9,3,4
+integer_mid,Age-group midpoints rounded down to whole years,C53,Cervix uteri,9323,189094,20.282527083556793,21867822240.0,19,2,19,20
+integer_mid,Age-group midpoints rounded down to whole years,C54_C55,"Uterus, other parts",18497,259910,14.051467805590097,31514863120.0,16,13,18,17
+integer_mid,Age-group midpoints rounded down to whole years,C56,Ovary,26030,415519,15.963081060315021,51603659280.0,13,6,14,13
+integer_mid,Age-group midpoints rounded down to whole years,C61,Prostate,71984,713976,9.918537452767282,90853950480.0,6,21,5,5
+integer_mid,Age-group midpoints rounded down to whole years,C64,Kidney,25721,356530,13.861436180552856,43747046960.0,15,14,15,14
+integer_mid,Age-group midpoints rounded down to whole years,C67,Bladder,39814,444711,11.169714170894661,53355968560.0,12,20,12,8
+integer_mid,Age-group midpoints rounded down to whole years,C70-C72,Brain and other CNS,34103,701374,20.566343136967422,86960278640.0,7,1,7,10
+integer_mid,Age-group midpoints rounded down to whole years,C73,Thyroid,3651,49202,13.476307860860038,6089536120.0,21,17,21,21
+integer_mid,Age-group midpoints rounded down to whole years,C81-C86,Lymphomas,32920,449096,13.642041312272175,56691474560.0,11,16,11,11
+integer_mid,Age-group midpoints rounded down to whole years,C88_C90_C96,Myeloma and other lymphoid,21487,257305,11.974915064922977,32426875680.0,17,19,17,16
+integer_mid,Age-group midpoints rounded down to whole years,C91-C95,Leukaemia,39788,546507,13.735473006936765,68422827880.0,9,15,9,9
+uniform_vsly,Uniform VSLY (median of country values),C00-C14,"Lip, oral cavity, pharynx",28442,485440,17.067716756908798,53592576000.0,10,3,10,12
+uniform_vsly,Uniform VSLY (median of country values),C15,Oesophagus,24346,384626,15.798324160026288,42462710400.0,14,4,14,15
+uniform_vsly,Uniform VSLY (median of country values),C16,Stomach,46794,670958,14.338547677052613,74073763200.0,8,11,8,7
+uniform_vsly,Uniform VSLY (median of country values),C18-C21,Colorectum,138292,1794774,12.978147687501808,198143049600.0,2,18,2,2
+uniform_vsly,Uniform VSLY (median of country values),C22,Liver,49695,717285,14.433745849683067,79188264000.0,5,10,5,6
+uniform_vsly,Uniform VSLY (median of country values),C25,Pancreas,91517,1272010,13.899166275118285,140429904000.0,4,12,4,3
+uniform_vsly,Uniform VSLY (median of country values),C32,Larynx,10212,159703,15.638758323540932,17631211200.0,20,5,20,19
+uniform_vsly,Uniform VSLY (median of country values),C33_C34,Lung,240559,3604782,14.985022385360764,397967932800.0,1,8,1,1
+uniform_vsly,Uniform VSLY (median of country values),C43,Melanoma,16467,250143,15.190562944069958,27615787200.0,18,7,18,18
+uniform_vsly,Uniform VSLY (median of country values),C50,Breast,88628,1310175,14.782856433632713,144643320000.0,3,9,3,4
+uniform_vsly,Uniform VSLY (median of country values),C53,Cervix uteri,9323,185734,19.922128070363616,20505033600.0,19,2,19,20
+uniform_vsly,Uniform VSLY (median of country values),C54_C55,"Uterus, other parts",18497,254026,13.733362166837866,28044470400.0,16,13,16,17
+uniform_vsly,Uniform VSLY (median of country values),C56,Ovary,26030,406719,15.625009604302727,44901777600.0,13,6,13,13
+uniform_vsly,Uniform VSLY (median of country values),C61,Prostate,71984,694335,9.645685152256057,76654584000.0,6,21,6,5
+uniform_vsly,Uniform VSLY (median of country values),C64,Kidney,25721,348416,13.545974106761012,38465126400.0,15,14,15,14
+uniform_vsly,Uniform VSLY (median of country values),C67,Bladder,39814,433345,10.88423670065806,47841288000.0,12,20,12,8
+uniform_vsly,Uniform VSLY (median of country values),C70-C72,Brain and other CNS,34103,688800,20.19763657156262,76043520000.0,7,1,7,10
+uniform_vsly,Uniform VSLY (median of country values),C73,Thyroid,3651,48052,13.16132566420159,5304940800.0,21,17,21,21
+uniform_vsly,Uniform VSLY (median of country values),C81-C86,Lymphomas,32920,438757,13.327976913730256,48438772800.0,11,16,11,11
+uniform_vsly,Uniform VSLY (median of country values),C88_C90_C96,Myeloma and other lymphoid,21487,250800,11.672173872574115,27688320000.0,17,19,17,16
+uniform_vsly,Uniform VSLY (median of country values),C91-C95,Leukaemia,39788,534293,13.428496028953454,58985947200.0,9,15,9,9
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C00-C14,"Lip, oral cavity, pharynx",28442,485440,17.067716756908798,81026149909.0,10,3,12,12
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C15,Oesophagus,24346,384626,15.798324160026288,76439106185.0,14,4,14,15
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C16,Stomach,46794,670958,14.338547677052613,130601328510.0,8,11,7,7
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C18-C21,Colorectum,138292,1794774,12.978147687501808,395339943880.0,2,18,2,2
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C22,Liver,49695,717285,14.433745849683067,145110664113.0,5,10,6,6
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C25,Pancreas,91517,1272010,13.899166275118285,274521299942.0,4,12,3,3
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C32,Larynx,10212,159703,15.638758323540932,26859993426.0,20,5,19,19
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C33_C34,Lung,240559,3604782,14.985022385360764,700017468382.0,1,8,1,1
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C43,Melanoma,16467,250143,15.190562944069958,49923849295.0,18,7,18,18
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C50,Breast,88628,1310175,14.782856433632713,262143730598.0,3,9,4,4
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C53,Cervix uteri,9323,185734,19.922128070363616,24797397029.0,19,2,20,20
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C54_C55,"Uterus, other parts",18497,254026,13.733362166837866,52831146934.0,16,13,17,17
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C56,Ovary,26030,406719,15.625009604302727,76863165457.0,13,6,13,13
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C61,Prostate,71984,694335,9.645685152256057,216630147571.0,6,21,5,5
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C64,Kidney,25721,348416,13.545974106761012,74803938463.0,15,14,15,14
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C67,Bladder,39814,433345,10.88423670065806,113106846842.0,12,20,9,8
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C70-C72,Brain and other CNS,34103,688800,20.19763657156262,98760825098.0,7,1,11,10
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C73,Thyroid,3651,48052,13.16132566420159,10686517916.0,21,17,21,21
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C81-C86,Lymphomas,32920,438757,13.327976913730256,99798442675.0,11,16,10,11
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C88_C90_C96,Myeloma and other lymphoid,21487,250800,11.672173872574115,64291689606.0,17,19,16,16
+vsl_per_death,"Valuation per death (national VSL, no life-year weighting)",C91-C95,Leukaemia,39788,534293,13.428496028953454,118838919312.0,9,15,8,9
+annuity_r0,Annuity discount rate 0%,C00-C14,"Lip, oral cavity, pharynx",28442,485440,17.067716756908798,35411167843.5953,10,3,10,12
+annuity_r0,Annuity discount rate 0%,C15,Oesophagus,24346,384626,15.798324160026288,30384745252.238514,14,4,14,15
+annuity_r0,Annuity discount rate 0%,C16,Stomach,46794,670958,14.338547677052613,48618110440.49021,8,11,8,7
+annuity_r0,Annuity discount rate 0%,C18-C21,Colorectum,138292,1794774,12.978147687501808,131957056641.47299,2,18,2,2
+annuity_r0,Annuity discount rate 0%,C22,Liver,49695,717285,14.433745849683067,53282476206.16223,5,10,5,6
+annuity_r0,Annuity discount rate 0%,C25,Pancreas,91517,1272010,13.899166275118285,97070390342.67752,4,12,4,3
+annuity_r0,Annuity discount rate 0%,C32,Larynx,10212,159703,15.638758323540932,10915948760.24211,20,5,20,19
+annuity_r0,Annuity discount rate 0%,C33_C34,Lung,240559,3604782,14.985022385360764,268797602063.89896,1,8,1,1
+annuity_r0,Annuity discount rate 0%,C43,Melanoma,16467,250143,15.190562944069958,19251594381.836426,18,7,16,18
+annuity_r0,Annuity discount rate 0%,C50,Breast,88628,1310175,14.782856433632713,98901396760.01065,3,9,3,4
+annuity_r0,Annuity discount rate 0%,C53,Cervix uteri,9323,185734,19.922128070363616,13058815965.51927,19,2,19,20
+annuity_r0,Annuity discount rate 0%,C54_C55,"Uterus, other parts",18497,254026,13.733362166837866,18556641312.918953,16,13,18,17
+annuity_r0,Annuity discount rate 0%,C56,Ovary,26030,406719,15.625009604302727,30456485107.751682,13,6,13,13
+annuity_r0,Annuity discount rate 0%,C61,Prostate,71984,694335,9.645685152256057,53174185244.95381,6,21,6,5
+annuity_r0,Annuity discount rate 0%,C64,Kidney,25721,348416,13.545974106761012,25785211322.929173,15,14,15,14
+annuity_r0,Annuity discount rate 0%,C67,Bladder,39814,433345,10.88423670065806,31340866945.907856,12,20,12,8
+annuity_r0,Annuity discount rate 0%,C70-C72,Brain and other CNS,34103,688800,20.19763657156262,51405507940.98977,7,1,7,10
+annuity_r0,Annuity discount rate 0%,C73,Thyroid,3651,48052,13.16132566420159,3587809959.3246264,21,17,21,21
+annuity_r0,Annuity discount rate 0%,C81-C86,Lymphomas,32920,438757,13.327976913730256,33340109690.04785,11,16,11,11
+annuity_r0,Annuity discount rate 0%,C88_C90_C96,Myeloma and other lymphoid,21487,250800,11.672173872574115,19027217961.845074,17,19,17,16
+annuity_r0,Annuity discount rate 0%,C91-C95,Leukaemia,39788,534293,13.428496028953454,40286690385.380806,9,15,9,9
+annuity_r15,Annuity discount rate 1.5%,C00-C14,"Lip, oral cavity, pharynx",28442,485440,17.067716756908798,46237982035.34507,10,3,10,12
+annuity_r15,Annuity discount rate 1.5%,C15,Oesophagus,24346,384626,15.798324160026288,39830450069.46901,14,4,13,15
+annuity_r15,Annuity discount rate 1.5%,C16,Stomach,46794,670958,14.338547677052613,63412127345.036354,8,11,8,7
+annuity_r15,Annuity discount rate 1.5%,C18-C21,Colorectum,138292,1794774,12.978147687501808,172501768709.57178,2,18,2,2
+annuity_r15,Annuity discount rate 1.5%,C22,Liver,49695,717285,14.433745849683067,69805742501.73299,5,10,5,6
+annuity_r15,Annuity discount rate 1.5%,C25,Pancreas,91517,1272010,13.899166275118285,127057881265.13417,4,12,4,3
+annuity_r15,Annuity discount rate 1.5%,C32,Larynx,10212,159703,15.638758323540932,14211279490.661972,20,5,20,19
+annuity_r15,Annuity discount rate 1.5%,C33_C34,Lung,240559,3604782,14.985022385360764,351560074122.8381,1,8,1,1
+annuity_r15,Annuity discount rate 1.5%,C43,Melanoma,16467,250143,15.190562944069958,25219507464.510696,18,7,16,18
+annuity_r15,Annuity discount rate 1.5%,C50,Breast,88628,1310175,14.782856433632713,129355722856.7772,3,9,3,4
+annuity_r15,Annuity discount rate 1.5%,C53,Cervix uteri,9323,185734,19.922128070363616,16998308336.4605,19,2,19,20
+annuity_r15,Annuity discount rate 1.5%,C54_C55,"Uterus, other parts",18497,254026,13.733362166837866,24276026376.36727,16,13,18,17
+annuity_r15,Annuity discount rate 1.5%,C56,Ovary,26030,406719,15.625009604302727,39822247131.64924,13,6,14,13
+annuity_r15,Annuity discount rate 1.5%,C61,Prostate,71984,694335,9.645685152256057,69598990872.02052,6,21,6,5
+annuity_r15,Annuity discount rate 1.5%,C64,Kidney,25721,348416,13.545974106761012,33708953238.066925,15,14,15,14
+annuity_r15,Annuity discount rate 1.5%,C67,Bladder,39814,433345,10.88423670065806,40985180789.88502,12,20,12,8
+annuity_r15,Annuity discount rate 1.5%,C70-C72,Brain and other CNS,34103,688800,20.19763657156262,67287220912.32603,7,1,7,10
+annuity_r15,Annuity discount rate 1.5%,C73,Thyroid,3651,48052,13.16132566420159,4689843998.352986,21,17,21,21
+annuity_r15,Annuity discount rate 1.5%,C81-C86,Lymphomas,32920,438757,13.327976913730256,43630508900.04709,11,16,11,11
+annuity_r15,Annuity discount rate 1.5%,C88_C90_C96,Myeloma and other lymphoid,21487,250800,11.672173872574115,24901057412.946274,17,19,17,16
+annuity_r15,Annuity discount rate 1.5%,C91-C95,Leukaemia,39788,534293,13.428496028953454,52708770125.81625,9,15,9,9
+annuity_r5,Annuity discount rate 5%,C00-C14,"Lip, oral cavity, pharynx",28442,485440,17.067716756908798,76894635989.21005,10,3,10,12
+annuity_r5,Annuity discount rate 5%,C15,Oesophagus,24346,384626,15.798324160026288,66639442359.259964,14,4,13,15
+annuity_r5,Annuity discount rate 5%,C16,Stomach,46794,670958,14.338547677052613,105272589596.22226,8,11,8,7
+annuity_r5,Annuity discount rate 5%,C18-C21,Colorectum,138292,1794774,12.978147687501808,287389330235.0931,2,18,2,2
+annuity_r5,Annuity discount rate 5%,C22,Liver,49695,717285,14.433745849683067,116688208170.12717,5,10,5,6
+annuity_r5,Annuity discount rate 5%,C25,Pancreas,91517,1272010,13.899166275118285,212093896959.8386,4,12,4,3
+annuity_r5,Annuity discount rate 5%,C32,Larynx,10212,159703,15.638758323540932,23525176043.26246,20,5,20,19
+annuity_r5,Annuity discount rate 5%,C33_C34,Lung,240559,3604782,14.985022385360764,586140067716.0312,1,8,1,1
+annuity_r5,Annuity discount rate 5%,C43,Melanoma,16467,250143,15.190562944069958,42151285831.175766,18,7,16,18
+annuity_r5,Annuity discount rate 5%,C50,Breast,88628,1310175,14.782856433632713,215676846434.3087,3,9,3,4
+annuity_r5,Annuity discount rate 5%,C53,Cervix uteri,9323,185734,19.922128070363616,28132751181.611168,19,2,19,20
+annuity_r5,Annuity discount rate 5%,C54_C55,"Uterus, other parts",18497,254026,13.733362166837866,40489729517.50299,16,13,18,17
+annuity_r5,Annuity discount rate 5%,C56,Ovary,26030,406719,15.625009604302727,66363654133.68989,13,6,14,13
+annuity_r5,Annuity discount rate 5%,C61,Prostate,71984,694335,9.645685152256057,116174288648.27847,6,21,6,5
+annuity_r5,Annuity discount rate 5%,C64,Kidney,25721,348416,13.545974106761012,56161729111.776596,15,14,15,14
+annuity_r5,Annuity discount rate 5%,C67,Bladder,39814,433345,10.88423670065806,68318860054.852356,12,20,12,8
+annuity_r5,Annuity discount rate 5%,C70-C72,Brain and other CNS,34103,688800,20.19763657156262,112324681811.74391,7,1,7,10
+annuity_r5,Annuity discount rate 5%,C73,Thyroid,3651,48052,13.16132566420159,7812259269.123462,21,17,21,21
+annuity_r5,Annuity discount rate 5%,C81-C86,Lymphomas,32920,438757,13.327976913730256,72806702332.80351,11,16,11,11
+annuity_r5,Annuity discount rate 5%,C88_C90_C96,Myeloma and other lymphoid,21487,250800,11.672173872574115,41555726772.56238,17,19,17,16
+annuity_r5,Annuity discount rate 5%,C91-C95,Leukaemia,39788,534293,13.428496028953454,87924725674.01466,9,15,9,9
+elasticity_08,VSL income elasticity 0.8,C00-C14,"Lip, oral cavity, pharynx",28442,485440,17.067716756908798,59063562311.96829,10,3,10,12
+elasticity_08,VSL income elasticity 0.8,C15,Oesophagus,24346,384626,15.798324160026288,52711210847.92393,14,4,13,15
+elasticity_08,VSL income elasticity 0.8,C16,Stomach,46794,670958,14.338547677052613,81691206693.5714,8,11,8,7
+elasticity_08,VSL income elasticity 0.8,C18-C21,Colorectum,138292,1794774,12.978147687501808,223796514368.35553,2,18,2,2
+elasticity_08,VSL income elasticity 0.8,C22,Liver,49695,717285,14.433745849683067,91898657788.75679,5,10,5,6
+elasticity_08,VSL income elasticity 0.8,C25,Pancreas,91517,1272010,13.899166275118285,166994999501.7247,4,12,4,3
+elasticity_08,VSL income elasticity 0.8,C32,Larynx,10212,159703,15.638758323540932,17806881491.456135,20,5,20,19
+elasticity_08,VSL income elasticity 0.8,C33_C34,Lung,240559,3604782,14.985022385360764,457661630560.00525,1,8,1,1
+elasticity_08,VSL income elasticity 0.8,C43,Melanoma,16467,250143,15.190562944069958,33381182778.889526,18,7,16,18
+elasticity_08,VSL income elasticity 0.8,C50,Breast,88628,1310175,14.782856433632713,168988768601.80072,3,9,3,4
+elasticity_08,VSL income elasticity 0.8,C53,Cervix uteri,9323,185734,19.922128070363616,21134077926.11414,19,2,19,20
+elasticity_08,VSL income elasticity 0.8,C54_C55,"Uterus, other parts",18497,254026,13.733362166837866,31553784732.547176,16,13,18,17
+elasticity_08,VSL income elasticity 0.8,C56,Ovary,26030,406719,15.625009604302727,51892528451.58427,13,6,14,13
+elasticity_08,VSL income elasticity 0.8,C61,Prostate,71984,694335,9.645685152256057,91114502118.45744,6,21,6,5
+elasticity_08,VSL income elasticity 0.8,C64,Kidney,25721,348416,13.545974106761012,43756900351.1808,15,14,15,14
+elasticity_08,VSL income elasticity 0.8,C67,Bladder,39814,433345,10.88423670065806,53175498718.19101,12,20,12,8
+elasticity_08,VSL income elasticity 0.8,C70-C72,Brain and other CNS,34103,688800,20.19763657156262,88405606091.5439,7,1,7,10
+elasticity_08,VSL income elasticity 0.8,C73,Thyroid,3651,48052,13.16132566420159,6121994487.088782,21,17,21,21
+elasticity_08,VSL income elasticity 0.8,C81-C86,Lymphomas,32920,438757,13.327976913730256,57422393580.083755,11,16,11,11
+elasticity_08,VSL income elasticity 0.8,C88_C90_C96,Myeloma and other lymphoid,21487,250800,11.672173872574115,32749068197.636494,17,19,17,16
+elasticity_08,VSL income elasticity 0.8,C91-C95,Leukaemia,39788,534293,13.428496028953454,69014105042.16167,9,15,9,9
+elasticity_10,VSL income elasticity 1.0,C00-C14,"Lip, oral cavity, pharynx",28442,485440,17.067716756908798,56022989140.92896,10,3,10,12
+elasticity_10,VSL income elasticity 1.0,C15,Oesophagus,24346,384626,15.798324160026288,51466845334.26417,14,4,12,15
+elasticity_10,VSL income elasticity 1.0,C16,Stomach,46794,670958,14.338547677052613,77402061616.21576,8,11,8,7
+elasticity_10,VSL income elasticity 1.0,C18-C21,Colorectum,138292,1794774,12.978147687501808,213565741732.90094,2,18,2,2
+elasticity_10,VSL income elasticity 1.0,C22,Liver,49695,717285,14.433745849683067,88150144327.94083,5,10,5,6
+elasticity_10,VSL income elasticity 1.0,C25,Pancreas,91517,1272010,13.899166275118285,161060247935.91098,4,12,4,3
+elasticity_10,VSL income elasticity 1.0,C32,Larynx,10212,159703,15.638758323540932,16506232334.854101,20,5,20,19
+elasticity_10,VSL income elasticity 1.0,C33_C34,Lung,240559,3604782,14.985022385360764,438395121113.4134,1,8,1,1
+elasticity_10,VSL income elasticity 1.0,C43,Melanoma,16467,250143,15.190562944069958,32399969630.102074,18,7,16,18
+elasticity_10,VSL income elasticity 1.0,C50,Breast,88628,1310175,14.782856433632713,162454108922.72552,3,9,3,4
+elasticity_10,VSL income elasticity 1.0,C53,Cervix uteri,9323,185734,19.922128070363616,19776844667.319008,19,2,19,20
+elasticity_10,VSL income elasticity 1.0,C54_C55,"Uterus, other parts",18497,254026,13.733362166837866,30060819725.56397,16,13,18,17
+elasticity_10,VSL income elasticity 1.0,C56,Ovary,26030,406719,15.625009604302727,49802960672.66727,13,6,14,13
+elasticity_10,VSL income elasticity 1.0,C61,Prostate,71984,694335,9.645685152256057,88054299947.71832,6,21,6,5
+elasticity_10,VSL income elasticity 1.0,C64,Kidney,25721,348416,13.545974106761012,41795763008.422806,15,14,15,14
+elasticity_10,VSL income elasticity 1.0,C67,Bladder,39814,433345,10.88423670065806,50561570741.617645,12,20,13,8
+elasticity_10,VSL income elasticity 1.0,C70-C72,Brain and other CNS,34103,688800,20.19763657156262,85022451924.30597,7,1,7,10
+elasticity_10,VSL income elasticity 1.0,C73,Thyroid,3651,48052,13.16132566420159,5863925950.858781,21,17,21,21
+elasticity_10,VSL income elasticity 1.0,C81-C86,Lymphomas,32920,438757,13.327976913730256,55321953276.26867,11,16,11,11
+elasticity_10,VSL income elasticity 1.0,C88_C90_C96,Myeloma and other lymphoid,21487,250800,11.672173872574115,31563117610.062794,17,19,17,16
+elasticity_10,VSL income elasticity 1.0,C91-C95,Leukaemia,39788,534293,13.428496028953454,66284177873.97869,9,15,9,9
+elasticity_12,VSL income elasticity 1.2,C00-C14,"Lip, oral cavity, pharynx",28442,485440,17.067716756908798,53537660927.41345,10,3,11,12
+elasticity_12,VSL income elasticity 1.2,C15,Oesophagus,24346,384626,15.798324160026288,50560312210.66408,14,4,12,15
+elasticity_12,VSL income elasticity 1.2,C16,Stomach,46794,670958,14.338547677052613,73874971344.50748,8,11,8,7
+elasticity_12,VSL income elasticity 1.2,C18-C21,Colorectum,138292,1794774,12.978147687501808,205279184363.02527,2,18,2,2
+elasticity_12,VSL income elasticity 1.2,C22,Liver,49695,717285,14.433745849683067,85076185024.39687,5,10,6,6
+elasticity_12,VSL income elasticity 1.2,C25,Pancreas,91517,1272010,13.899166275118285,156258989720.2282,4,12,4,3
+elasticity_12,VSL income elasticity 1.2,C32,Larynx,10212,159703,15.638758323540932,15422317419.503426,20,5,20,19
+elasticity_12,VSL income elasticity 1.2,C33_C34,Lung,240559,3604782,14.985022385360764,422749118174.96625,1,8,1,1
+elasticity_12,VSL income elasticity 1.2,C43,Melanoma,16467,250143,15.190562944069958,31659745308.231144,18,7,16,18
+elasticity_12,VSL income elasticity 1.2,C50,Breast,88628,1310175,14.782856433632713,157188922676.29657,3,9,3,4
+elasticity_12,VSL income elasticity 1.2,C53,Cervix uteri,9323,185734,19.922128070363616,18687369573.018097,19,2,19,20
+elasticity_12,VSL income elasticity 1.2,C54_C55,"Uterus, other parts",18497,254026,13.733362166837866,28835465789.241135,16,13,18,17
+elasticity_12,VSL income elasticity 1.2,C56,Ovary,26030,406719,15.625009604302727,48138889113.45987,13,6,14,13
+elasticity_12,VSL income elasticity 1.2,C61,Prostate,71984,694335,9.645685152256057,85670104111.41606,6,21,5,5
+elasticity_12,VSL income elasticity 1.2,C64,Kidney,25721,348416,13.545974106761012,40196796632.950485,15,14,15,14
+elasticity_12,VSL income elasticity 1.2,C67,Bladder,39814,433345,10.88423670065806,48434155829.47847,12,20,13,8
+elasticity_12,VSL income elasticity 1.2,C70-C72,Brain and other CNS,34103,688800,20.19763657156262,82360693070.59756,7,1,7,10
+elasticity_12,VSL income elasticity 1.2,C73,Thyroid,3651,48052,13.16132566420159,5653231977.094077,21,17,21,21
+elasticity_12,VSL income elasticity 1.2,C81-C86,Lymphomas,32920,438757,13.327976913730256,53610479748.934685,11,16,10,11
+elasticity_12,VSL income elasticity 1.2,C88_C90_C96,Myeloma and other lymphoid,21487,250800,11.672173872574115,30611311255.377396,17,19,17,16
+elasticity_12,VSL income elasticity 1.2,C91-C95,Leukaemia,39788,534293,13.428496028953454,64043221412.38441,9,15,9,9

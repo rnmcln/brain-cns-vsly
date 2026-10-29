@@ -1,0 +1,54 @@
+{
+ "Table 1": {
+  "caption": "Table 1. Deaths, years of life lost (YLL) and VSLY-valued mortality burden for 21 cancer sites, 31 European countries, 2023, ordered by YLL per death.",
+  "note": "All sites computed identically: Eurostat 2023 deaths, undiscounted remaining life expectancy at age-band midpoints from national period life tables (both sexes), and country-specific VSLY. Ranks are among the 21 site-specific categories of the Eurostat shortlist (1 = largest); the residual category \"other malignant neoplasms\" (151,962 deaths) is excluded. Mean age at death is approximate (age-band midpoints). Monetary values in 2024 euros. CNS, central nervous system; VSL, value of a statistical life; VSLY, value of a statistical life year; YLL, years of life lost."
+ },
+ "Table 2": {
+  "caption": "Table 2. Deaths, years of life lost (YLL) and VSLY-valued mortality burden from brain and other CNS cancers (ICD-10 C70\u2013C72) by country, 2023.",
+  "note": "Rates are crude (not age-standardised) and use Eurostat populations on 1 January 2023. Burden in 2024 euros. Totals of deaths and YLL are sums of country values; burden is rounded separately for each row and the total, so displayed rows may not sum exactly to the total. CNS, central nervous system; VSL, value of a statistical life; VSLY, value of a statistical life year; YLL, years of life lost."
+ },
+ "Table 3": {
+  "caption": "Table 3. Brain and other CNS cancers under alternative assumptions: YLL per death, total YLL and VSLY-valued burden, with rank among 21 cancer sites.",
+  "note": "Ranks are among the 21 cancer sites recomputed under the same scenario (1 = largest). In every scenario the two highest values of YLL per death belonged to brain and other CNS cancers and cervical cancer; the highest value for any other site in any scenario was 18.7. Implementation checks (age-group midpoints rounded down to whole years, mortality years 2021 and 2022, unrounded annuity horizon) changed the burden by at most 2.3% and are reported in Supplementary Table S3. CNS, central nervous system; VSL, value of a statistical life; VSLY, value of a statistical life year; YLL, years of life lost."
+ },
+ "Table S1": {
+  "caption": "Table S1. Cancer categories of the Eurostat cause-of-death shortlist (hlth_cd_aro) and inclusion in the cross-site comparison.",
+  "note": "The 21 included categories are mutually exclusive; together with the residual category they account for all deaths from malignant neoplasms (C00\u2013C97) with a known five-year age group in the 31 countries. Deaths without an age group (10 of all cancer deaths; none for brain and other CNS cancers) are excluded from all counts. Aggregate codes (for example C00\u2013C97) were used only for the check in the last row."
+ },
+ "Table S2": {
+  "caption": "Table S2. Country-specific values of a statistical life year (VSLY) and the parameters used to reconstruct national VSL.",
+  "note": "VSLY values are those published by Bencina et al. (2026, Table 1), in 2024 euros, and are used unchanged in the base case. Median age is the general-population median age on 1 January 2023 (Eurostat demo_pjanind). Remaining life expectancy at the median age is interpolated from the 2023 Eurostat life table for both sexes. The annuity factor is A = sum over t = 0 to T of 1.03^-t, with T the remaining life expectancy rounded to whole years (round half to even). National VSL, needed only for the valuation scenarios, was reconstructed as VSLY multiplied by A."
+ },
+ "Table S3": {
+  "caption": "Table S3. Brain and other CNS cancers: all sensitivity analyses and implementation checks.",
+  "note": "Ranks are among the 21 cancer sites recomputed under the same scenario; blank where the scenario was computed for brain and other CNS cancers only. The ratio to bladder cancer compares the two cancers under the same scenario (the bladder comparator links the analysis to the published VSLY estimate of Bencina et al.). Under the annuitised-VSL convention a higher discount rate lowers the annuity factor and raises VSLY, so the burden rises with the rate."
+ },
+ "Table S4": {
+  "caption": "Table S4. YLL per death (rank among 21 sites) for every cancer site under the scenarios that change how life years are counted.",
+  "note": "Discounted life years value each death by the present value at 3% of its remaining life expectancy. Sex-specific life tables generally raise YLL per death for cancers occurring mainly in women, whose life expectancy is higher, and lower it for cancers occurring mainly in men."
+ },
+ "Table S5": {
+  "caption": "Table S5. Deaths and YLL from brain and other CNS cancers by age group, 31 countries, 2023 (data underlying Figure 1).",
+  "note": "YLL by age group are computed from unrounded row-level values; the total is the sum of country-level integer YLL."
+ },
+ "Table S6": {
+  "caption": "Table S6. Country-level valuation metrics for brain and other CNS cancers, 2023.",
+  "note": "Per-capita and per-death values combine mortality, national life expectancy and income-linked valuation; they are accounting ratios and are not age-standardised."
+ },
+ "Table S7": {
+  "caption": "Table S7. Brain and other CNS cancers: YLL with sex-specific mortality and life tables, by country.",
+  "note": "Deaths of unknown sex are valued with total-population life tables so that all deaths are retained. Country values are rounded for display."
+ },
+ "Table S8": {
+  "caption": "Table S8. Brain and other CNS cancers compared with bladder cancer recomputed under the same method and with the published bladder estimate; Shapley decomposition of the difference.",
+  "note": "Total burden is the product of deaths, YLL per death and average VSLY per YLL. The Shapley value of each factor is its marginal contribution to the burden difference, averaged over all 3! = 6 orders in which the three factors can be switched from their bladder to their brain/CNS values (exact computation on pooled 31-country totals); the three contributions sum to the total difference. The published bladder YLL per death is about half the undiscounted remaining life expectancy at death used here; discounting at 3% lowers the recomputed value only to 8.7, so the published figure reflects a different YLL construction. At the 1 July 2026 extraction, for the 15 countries with data for both years, bladder cancer deaths changed by \u22121.1% between 2023 and 2024."
+ },
+ "Table S9": {
+  "caption": "Table S9. Bladder cancer (C67) recomputed under the identical method, by country, 2023.",
+  "note": "2024 euros. Burden is rounded separately for each row and the total, so displayed rows may not sum exactly to the total."
+ },
+ "Table S10": {
+  "caption": "Table S10. Brain and other CNS cancers by country, mortality years 2021\u20132023, valued with 2023 life tables and VSLY.",
+  "note": "Life tables, VSLY and populations are held at 2023 values so that differences between years reflect mortality only. * Countries with fewer than two million inhabitants. All 31 countries reported data for each year. Deaths not reported in five-year age groups (5 in 2021, 2 in 2022, 0 in 2023; in 2021 and 2022 these are deaths under age 25 that Eurostat reports only in aggregated age groups for Cyprus, Luxembourg, Malta and Iceland) do not contribute YLL. Burden is rounded separately for each row and the total."
+ }
+}

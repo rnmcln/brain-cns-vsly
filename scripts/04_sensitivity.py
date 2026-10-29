@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Step 4: Method-matched comparators (bladder recomputed + seven cancers), sensitivity
-analyses, and Shapley decomposition. Writes data/bladder_results.csv, data/tableS7_multicancer.csv,
-and data/final_results.json (consumed by steps 5-6)."""
+"""Step 4: Bladder cancer recomputed under the identical pipeline (link to the published VSLY
+estimate), brain/CNS sensitivity analyses and Shapley decomposition of the brain/CNS versus bladder
+difference. Writes data/bladder_results.csv and data/final_results.json."""
 import pandas as pd, numpy as np, itertools, json, os
 from config import (MIDPOINTS_STANDARD as STD, MIDPOINTS_INTEGER as INT, NAMES, POP,
-                    CANCER_CODES, BENCINA_PUBLISHED_32)
+                    BENCINA_PUBLISHED_32)
 from yll_lib import build_le_lookup, remaining_le, compute_yll
 D = os.path.join(os.path.dirname(__file__), '..', 'data')
 mort = pd.read_csv(f'{D}/raw/raw_mortality_bysex.csv'); le = pd.read_csv(f'{D}/raw/raw_life_expectancy_bysex.csv')
 vd = pd.read_csv(f'{D}/vsly_derivation.csv'); cs = pd.read_csv(f'{D}/country_results.csv')
-bl = pd.read_csv(f'{D}/raw/raw_bladder_c67.csv'); mc = pd.read_csv(f'{D}/raw/raw_multicancer.csv')
-gdp = dict(pd.read_csv(f'{D}/raw/raw_gdp_pc.csv').values)
+bl = pd.read_csv(f'{D}/raw/raw_bladder_c67.csv'); gdp = dict(pd.read_csv(f'{D}/raw/raw_gdp_pc.csv').values)
 vmap = dict(zip(vd.geo, vd.vsly_eur)); A_map = dict(zip(vd.geo, vd.annuity_factor))
 bD, bY, bC = int(cs.deaths.sum()), int(cs.yll.sum()), int(cs.cost_vsly.sum())
 
@@ -54,13 +53,6 @@ for p in itertools.permutations(fn):
         cur[f]=F[f][1]; nw=cf(cur['deaths'],cur['ypd'],cur['avg']); sh[f]+=nw-prev; prev=nw
 diff=bC-lC
 R['shapley']={'diff':diff,'components':{f:{'eur':int(sh[f]/6),'pct':round(sh[f]/6/diff*100,1)} for f in fn}}
-# ---- Multi-cancer table ----
-rows=[('Brain/CNS (C70-C72)',bD,bY,bC,round(bY/bD,1),R['brain']['meanage'])]
-for name,code in CANCER_CODES.items():
-    sub=mc[mc.cancer==name][['geo','age','deaths']]
-    _,d,y,c,wm=burden_of(sub,'T',STD,'deaths'); rows.append((f'{name} ({code})',d,y,c,round(y/d,1),wm))
-rows.append(('Bladder (C67)',lD,lY,lC,round(lY/lD,1),lwm))
-pd.DataFrame(rows,columns=['Cancer','Deaths','YLL','Burden_EUR','YLL_per_death','Mean_age_death']).sort_values('Mean_age_death').to_csv(f'{D}/tableS7_multicancer.csv',index=False)
 # ---- Sensitivities ----
 S={}
 _,_,_,ci,_=burden_of(mort[mort.sex=='T'],'T',INT,'deaths'); S['integer_mid']={'burden':ci,'pct':round((ci-bC)/bC*100,1)}

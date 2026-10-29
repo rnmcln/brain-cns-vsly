@@ -1,9 +1,29 @@
 #!/usr/bin/env python3
-"""Step 3: Apply country VSLY, compute brain/CNS burden. Output: data/country_results.csv"""
+"""Step 3: Valuation parameters and brain/CNS burden.
+(a) data/vsly_derivation.csv: published country VSLY (Bencina et al. 2026, Table 1;
+    data/raw/vsly_bencina2026.csv), general-population median age (Eurostat demo_pjanind, 2023),
+    remaining life expectancy at the median age (linear interpolation in the 2023 Eurostat life
+    table, both sexes), annuity-due factor A = sum_{t=0}^{T} 1.03^-t with T rounded to whole years
+    (round half to even), and national VSL reconstructed as VSLY x A. The base case uses the
+    published VSLY directly; reconstructed VSL is used only in the valuation scenarios.
+(b) data/country_results.csv: brain/CNS deaths, YLL and VSLY-valued burden by country."""
 import pandas as pd, os
 from config import NAMES, POP
+from yll_lib import build_le_lookup, remaining_le
 D = os.path.join(os.path.dirname(__file__), '..', 'data')
-yll = pd.read_csv(f'{D}/yll_detail.csv'); vd = pd.read_csv(f'{D}/vsly_derivation.csv')
+R_VSLY = 0.03
+pub = pd.read_csv(f'{D}/raw/vsly_bencina2026.csv')
+med = dict(pd.read_csv(f'{D}/raw/raw_median_age.csv').values)
+LT = build_le_lookup(pd.read_csv(f'{D}/raw/raw_life_expectancy_bysex.csv'), 'T')
+vd = pub.copy()
+vd['median_age'] = vd.geo.map(med)
+vd['remaining_le_at_median_age'] = [round(remaining_le(LT[g], a), 2) for g, a in zip(vd.geo, vd.median_age)]
+vd['discount_rate'] = R_VSLY
+vd['annuity_factor'] = [round(sum((1 + R_VSLY) ** -t for t in range(int(round(T)) + 1)), 4) for T in vd.remaining_le_at_median_age]
+vd['vsl_national'] = (vd.vsly_eur * vd.annuity_factor).round(0).astype(int)
+vd = vd[['geo', 'country', 'vsl_national', 'median_age', 'remaining_le_at_median_age', 'discount_rate', 'annuity_factor', 'vsly_eur']]
+vd.to_csv(f'{D}/vsly_derivation.csv', index=False)
+yll = pd.read_csv(f'{D}/yll_detail.csv')
 vmap = dict(zip(vd.geo, vd.vsly_eur))
 cs = yll.groupby('geo').agg(deaths=('deaths','sum'), yll=('yll','sum')).reset_index()
 lt = yll[yll.below_65].groupby('geo').agg(deaths_lt65=('deaths','sum'), yll_lt65=('yll','sum')).reset_index()

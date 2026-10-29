@@ -1,0 +1,13 @@
+Quantity,Brain and other CNS (this study),"Bladder, recomputed (this study)","Bladder, published (Bencina et al.)"
+Countries,31,31,32 (including the United Kingdom)
+Reference year,2023,2023,2024
+Deaths,"34,103","39,814","44,275"
+YLL,"688,800","433,345","235,720"
+YLL per death,20.2,10.9,5.3
+Mean age at death (years),66.1,78.8,Not reported
+VSLY-valued burden (EUR billion),85.4,52.0,28.5
+Average VSLY per YLL (EUR),"123,984","119,949","120,791"
+Shapley decomposition of the difference between brain/CNS and recomputed bladder burden,EUR 33.4 billion,,
+  Difference in YLL per death,+125.6%,,
+  Difference in number of deaths,−32.4%,,
+  Difference in average VSLY per YLL,+6.9%,,

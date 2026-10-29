@@ -1,290 +1,237 @@
 #!/usr/bin/env python3
-"""Step 5: Generate Tables 1-2 and Supplementary Tables S1-S11 (CSV + Excel)."""
-import os
-_D=os.path.join(os.path.dirname(__file__),"..","data")
-_O=os.path.join(os.path.dirname(__file__),"..","output")
-os.makedirs(_O,exist_ok=True)
-import pandas as pd, json, os
+"""Step 5: Main Tables 1-3 and Supplementary Tables S1-S10 (CSV + formatted Excel workbook).
+All values are read from the derived data files written by steps 2-4, 7 and 8."""
+import os, json
+import numpy as np, pandas as pd
 from openpyxl import Workbook
-from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.styles import Font, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
-R=json.load(open(os.path.join(_D,'final_results.json'))); S=R['sensitivity']
-RV=json.load(open(os.path.join(_D,'extended_sensitivities.json')))
-rk=pd.read_csv(os.path.join(_D,'table1_ranks.csv'))
-cs=pd.read_csv(os.path.join(_D,'country_results.csv')); vd=pd.read_csv(os.path.join(_D,'vsly_derivation.csv')); yll=pd.read_csv(os.path.join(_D,'yll_detail.csv'))
-blad=pd.read_csv(os.path.join(_D,'bladder_results.csv')); mc=pd.read_csv(os.path.join(_D,'tableS7_multicancer.csv'))
-mort=pd.read_csv(os.path.join(_D,'raw','raw_mortality_bysex.csv')); le=pd.read_csv(os.path.join(_D,'raw','raw_life_expectancy_bysex.csv'))
-csa=cs.sort_values('country')
-TD,TY,TC=int(cs.deaths.sum()),int(cs.yll.sum()),int(cs.cost_vsly.sum())
-TY65,TC65,TD65=int(cs.yll_lt65.sum()),int(cs.cost_vsly_lt65.sum()),int(cs.deaths_lt65.sum())
-B=R['bladder2023']; BENC=R['bencina_pub']
+from config import ALL_SITES, SHORT, RESIDUAL_CODE, POP, NAMES, MIDPOINTS_STANDARD as STD, CODE_DISPLAY
+cd_ = lambda c: CODE_DISPLAY.get(c, c).replace('-', '\u2013')
 
-# CSV outputs
-rk.to_csv(os.path.join(_O,'table1.csv'),index=False)  # nine-cancer rank comparison
-t2=csa[['country','deaths','yll','cost_vsly','cost_per_capita']].copy()
-t2.columns=['Country','Deaths','YLL','VSLY_burden_EUR_million','VSLY_burden_per_capita_EUR']
-t2.VSLY_burden_EUR_million=(t2.VSLY_burden_EUR_million/1e6).round().astype(int)
-t2.VSLY_burden_per_capita_EUR=t2.VSLY_burden_per_capita_EUR.round().astype(int)
-t2.to_csv(os.path.join(_O,'table2.csv'),index=False)
-t9=csa[['country','deaths_per_100k','yll_per_death','cost_per_capita','cost_per_death']].copy()
-t9.columns=['Country','Deaths_per_100k_crude','YLL_per_death','VSLY_burden_per_capita_EUR','VSLY_burden_per_recorded_death_EUR']
-t9.Deaths_per_100k_crude=t9.Deaths_per_100k_crude.round(1); t9.YLL_per_death=t9.YLL_per_death.round(1)
-t9.VSLY_burden_per_capita_EUR=t9.VSLY_burden_per_capita_EUR.round().astype(int)
-t9.VSLY_burden_per_recorded_death_EUR=t9.VSLY_burden_per_recorded_death_EUR.round().astype(int)
-t9.to_csv(os.path.join(_O,'tableS9_country_metrics.csv'),index=False)
+D = os.path.join(os.path.dirname(__file__), '..', 'data')
+O = os.path.join(os.path.dirname(__file__), '..', 'output'); os.makedirs(O, exist_ok=True)
+R = json.load(open(f'{D}/final_results.json')); S = R['sensitivity']
+E = json.load(open(f'{D}/extended_sensitivities.json'))
+A = json.load(open(f'{D}/allsites_summary.json'))
+base = pd.read_csv(f'{D}/allsites_base.csv'); sc = pd.read_csv(f'{D}/allsites_scenarios.csv')
+cs = pd.read_csv(f'{D}/country_results.csv').sort_values('country')
+vd = pd.read_csv(f'{D}/vsly_derivation.csv'); yll = pd.read_csv(f'{D}/yll_detail.csv')
+blad = pd.read_csv(f'{D}/bladder_results.csv').sort_values('country')
+mort = pd.read_csv(f'{D}/raw/raw_mortality_bysex.csv'); le = pd.read_csv(f'{D}/raw/raw_life_expectancy_bysex.csv')
+BR = 'C70-C72'
+TD, TY, TC = int(cs.deaths.sum()), int(cs.yll.sum()), int(cs.cost_vsly.sum())
+TABLES = {}
 
-wb=Workbook()
-hf=Font(name='Arial',bold=True,size=10); df=Font(name='Arial',size=10); bff=Font(name='Arial',bold=True,size=10)
-hfill=PatternFill('solid',fgColor='D5E8F0')
-bt=Border(bottom=Side('thin',color='999999'),top=Side('thin',color='999999'))
-bh=Border(bottom=Side('medium',color='333333'),top=Side('medium',color='333333'))
-def hdr(ws,row,heads,widths):
-    for j,(h,w) in enumerate(zip(heads,widths),1):
-        c=ws.cell(row=row,column=j,value=h); c.font=hf; c.fill=hfill
-        c.alignment=Alignment('center',wrap_text=True); c.border=bh
-        ws.column_dimensions[get_column_letter(j)].width=w
-def note(ws,row,ncol,text):
-    ws.merge_cells(start_row=row,start_column=1,end_row=row,end_column=ncol)
-    c=ws.cell(row=row,column=1,value=text); c.font=Font(name='Arial',size=8,italic=True); c.alignment=Alignment(wrap_text=True)
-def title(ws,txt,ncol):
-    ws.merge_cells(start_row=1,start_column=1,end_row=1,end_column=ncol)
-    c=ws.cell(row=1,column=1,value=txt); c.font=Font(name='Arial',bold=True,size=11); c.alignment=Alignment(wrap_text=True); ws.row_dimensions[1].height=32
 
-# Table 1 (nine-cancer rank comparison)
-ws=wb.active; ws.title='Table 1'; title(ws,'Table 1. Nine cancers under the identical pipeline (31 European countries, 2023): deaths, years of life lost (YLL) and VSLY-valued mortality burden, with ranks.',9)
-hdr(ws,3,['Cancer (ICD-10)','Deaths','Rank','Mean age at death (yr)','YLL','Rank','YLL per death (rank)','VSLY burden (EUR bn)','Rank'],[24,12,7,14,14,7,15,15,7]); row=4
-for _,r in rk.iterrows():
-    hl='Brain' in str(r.Cancer)
-    vals=[r.Cancer,int(r.Deaths),int(r.rank_deaths),r.Mean_age_death,int(r.YLL),int(r.rank_yll),f"{r.YLL_per_death} ({int(r.rank_ypd)})",r.Burden_bn,int(r.rank_burden)]
-    for j,v in enumerate(vals,1):
-        c=ws.cell(row=row,column=j,value=v); c.font=Font(name='Arial',size=10,bold=True) if hl else df; c.border=bt
-        if j in[2,5]:c.number_format='#,##0'
-        if j==8:c.number_format='0.0'
-    row+=1
-note(ws,row,9,'All nine cancers computed identically: Eurostat 2023 mortality, undiscounted remaining life expectancy at standard age-band midpoints, combined-sex mortality, total-population period life tables, country-specific VSLY. Ranks are within the nine cancers examined (1 = largest); mean age at death is unranked. Monetary values in 2024 euros, rounded to EUR 0.1 billion. C18-C21 comprises colorectal and anal cancers.')
+def fmt_int(x): return f'{int(round(x)):,}'
+def mns(t): return t.replace('-', '\u2212') if isinstance(t, str) else t
+import re as _re
+def icd(t): return _re.sub(r'(C\d\d)-(C\d\d)', '\\1\u2013\\2', t)
 
-# Table 2 (country-level table)
-w=wb.create_sheet('Table 2'); title(w,'Table 2. Deaths, YLL and VSLY-valued mortality burden of malignant brain and other CNS neoplasms (ICD-10 C70-C72) by country, 2023.',5)
-hdr(w,3,['Country','Deaths','YLL','VSLY burden (EUR million)','VSLY burden per capita (EUR)'],[16,12,12,20,20]); row=4
-for _,r in csa.iterrows():
-    for j,v in enumerate([r.country,int(r.deaths),int(r.yll),round(r.cost_vsly/1e6),round(r.cost_per_capita)],1):
-        c=w.cell(row=row,column=j,value=v); c.font=df; c.border=bt
-        if j>1:c.number_format='#,##0'
-    row+=1
-for j,v in enumerate(['Total',TD,TY,round(TC/1e6),'—'],1):
-    c=w.cell(row=row,column=j,value=v); c.font=bff; c.border=bh
-    if j in[2,3,4]:c.number_format='#,##0'
-row+=1; note(w,row,5,'2024 euros. Deaths and YLL totals are sums of country-level integer values; burden rounded to the nearest EUR million. Subgroup values quoted in the text are computed from unrounded data and may differ marginally from sums of displayed values. Per-capita values use Eurostat 1 January 2023 populations, are not age-standardised, and combine mortality with income-linked valuation. Further country-level metrics are in Supplementary Table S9.')
 
-# S1 VSLY
-w=wb.create_sheet('Table S1 VSLY'); title(w,'Table S1. VSLY derivation: national VSL, median age, remaining life expectancy, discount rate, annuity factor and VSLY.',8)
-hdr(w,3,['Country','ISO','VSL national (EUR)','Median age (yr)','Remaining LE (yr)','Discount rate','Annuity factor','VSLY (EUR)'],[16,6,18,13,15,12,13,14]); row=4
-for _,r in vd.sort_values('country').iterrows():
-    for j,v in enumerate([r.country,r.geo,int(r.vsl_national),r.median_age,r.remaining_le_at_median_age,r.discount_rate,r.annuity_factor,int(r.vsly_eur)],1):
-        c=w.cell(row=row,column=j,value=v); c.font=df; c.border=bt
-        if j in[3,8]:c.number_format='#,##0'
-    row+=1
-note(w,row,8,'VSLY = VSL / A. The annuity factor A = SUM over t=0..T of (1+r)^(-t) is an annuity-due (payment at the start of each year, t begins at 0), r = 0.03. This is the convention of Bencina et al. (2026) and yields a slightly lower VSLY than an end-of-year (t=1..T) annuity. T is remaining life expectancy at the general-population median age, rounded to the nearest whole year using round-half-to-even (e.g. 40.2->40 -> A=24.11; 44.5->44 -> A=25.25). Base-case VSL and VSLY values are those published by Bencina et al. and are used unchanged; the discount-rate and income-elasticity sensitivities (Table S2) re-derive VSLY from national VSL and are not copied values.')
+# ---------------- Table 1: 21 cancer sites ----------------
+b = base[base.code != RESIDUAL_CODE].sort_values('yll_per_death', ascending=False)
+t1 = pd.DataFrame({
+    'Cancer site (ICD-10)': [f"{r.site} ({cd_(r.code)})" for r in b.itertuples()],
+    'Deaths': [fmt_int(r.deaths) for r in b.itertuples()],
+    'Rank by deaths': b.rank_deaths.astype(int).values,
+    'Mean age at death (years)': [f'{r.mean_age:.1f}' for r in b.itertuples()],
+    'Deaths before age 65 (%)': [f'{r.pct_deaths_u65:.1f}' for r in b.itertuples()],
+    'YLL': [fmt_int(r.yll) for r in b.itertuples()],
+    'Rank by YLL': b.rank_yll.astype(int).values,
+    'YLL per death': [f'{r.yll_per_death:.1f}' for r in b.itertuples()],
+    'Rank by YLL per death': b.rank_yll_per_death.astype(int).values,
+    'VSLY-valued burden (EUR billion)': [f'{r.burden_eur / 1e9:.1f}' for r in b.itertuples()],
+    'Rank by VSLY-valued burden': b.rank_burden_eur.astype(int).values,
+})
+TABLES['Table 1'] = (t1, 'Table 1. Deaths, years of life lost (YLL) and VSLY-valued mortality burden for 21 cancer sites, 31 European countries, 2023, ordered by YLL per death.',
+                     'All sites computed identically: Eurostat 2023 deaths, undiscounted remaining life expectancy at age-band midpoints from national period life tables (both sexes), and country-specific VSLY. Ranks are among the 21 site-specific categories of the Eurostat shortlist (1 = largest); the residual category "other malignant neoplasms" (151,962 deaths) is excluded. Mean age at death is approximate (age-band midpoints). Monetary values in 2024 euros.')
 
-# S2 Sensitivity
-w=wb.create_sheet('Table S2 Sensitivity'); title(w,f'Table S2. Sensitivity analyses (base case = country-specific VSLY, r = 3%, standard midpoints, combined-sex; brain/CNS burden EUR {TC:,}).',4)
-hdr(w,3,['Scenario','Brain/CNS burden (EUR)','Change vs base','Brain:bladder ratio'],[48,22,14,18]); row=4
-disc=S['discount']; inc=S['income_elasticity']
-rows=[('Base case',TC,'—',f"{R['ratio_burden']:.2f}"),
- ('Integer age-band midpoints (e.g. 62 for 60-64)',S['integer_mid']['burden'],f"{S['integer_mid']['pct']:+.1f}%",''),
- ('Sex-specific YLL (sex-specific mortality and life tables)',S['sex_specific']['burden'],f"{S['sex_specific']['pct']:+.1f}%",''),
- ('Uniform median VSLY (EUR %s)'%f"{S['uniform']['median_v']:,}",S['uniform']['median'],f"{S['uniform']['median_pct']:+.1f}%",''),
- ('Uniform mean VSLY (EUR %s)'%f"{S['uniform']['mean_v']:,}",S['uniform']['mean'],f"{S['uniform']['mean_pct']:+.1f}%",''),
- ('Discount rate 0% (undiscounted annuity)',disc['0.0']['brain'],f"{disc['0.0']['pct']:+.1f}%",f"{disc['0.0']['ratio']:.2f}"),
- ('Discount rate 1.5%',disc['0.015']['brain'],f"{disc['0.015']['pct']:+.1f}%",f"{disc['0.015']['ratio']:.2f}"),
- ('Discount rate 5.0%',disc['0.05']['brain'],f"{disc['0.05']['pct']:+.1f}%",f"{disc['0.05']['ratio']:.2f}"),
- ('VSL income elasticity 0.8',inc['0.8']['brain'],f"{inc['0.8']['pct']:+.1f}%",f"{inc['0.8']['ratio']:.2f}"),
- ('VSL income elasticity 1.0',inc['1.0']['brain'],f"{inc['1.0']['pct']:+.1f}%",f"{inc['1.0']['ratio']:.2f}"),
- ('VSL income elasticity 1.2',inc['1.2']['brain'],f"{inc['1.2']['pct']:+.1f}%",f"{inc['1.2']['ratio']:.2f}"),
- ('Discounted remaining life years (3%)',RV['discounted_yll']['brain_burden'],f"{RV['discounted_yll']['brain_pct_vs_base']:+.1f}%",f"{RV['discounted_yll']['ratio']:.2f}"),
- ('Common reference life table (Switzerland)',RV['common_lifetable']['brain_burden'],f"{RV['common_lifetable']['brain_pct_vs_base']:+.1f}%",f"{RV['common_lifetable']['ratio']:.2f}"),
- ('Fractional (unrounded) annuity horizon',RV['fractional_annuity']['brain_burden'],f"{RV['fractional_annuity']['pct_vs_base']:+.1f}%",''),
- ('Mean of 2021-2023 mortality years',RV['multiyear']['mean_burden'],f"{RV['multiyear']['mean_pct_vs_2023']:+.1f}%",'')]
-for lab,val,pct,ratio in rows:
-    for j,v in enumerate([lab,val,pct,ratio],1):
-        c=w.cell(row=row,column=j,value=v); c.font=df; c.border=bt
-        if j==2:c.number_format='#,##0'
-    row+=1
-note(w,row,4,'Brain:bladder ratio compares brain/CNS with the recomputed 2023 bladder comparator under the same scenario. Under the annuitised-VSL framework a higher discount rate lowers the annuity factor and raises VSLY, so burden rises with r; because both cancers scale together the ratio is unchanged. Income-elasticity scenarios reconstruct national VSL from a German anchor scaled by GDP per capita. The 95+ open band contributes %d deaths and %d YLL (%.3f%% of total YLL). Brain/CNS burden exceeds bladder, and brain/CNS retains the highest YLL per death, in every scenario, including discounted life years and sex-specific life tables (Table S10). Because the valuation layer is common to all cancers, any proportional rescaling of national VSL (for example to the higher OECD 2025 base values) changes all totals by the same factor and leaves cross-cancer ratios and ranks unchanged.'%(S['band95']['deaths'],S['band95']['yll'],S['band95']['pct_yll']))
+# ---------------- Table 2: countries ----------------
+rows = []
+for r in cs.itertuples():
+    rows.append([r.country, fmt_int(r.deaths), f'{r.deaths / r.population * 1e5:.1f}', fmt_int(r.yll),
+                 f'{r.yll / r.deaths:.1f}', f'{r.yll / r.population * 1e5:.0f}', fmt_int(r.cost_vsly / 1e6)])
+P = cs.population.sum()
+rows.append(['Total', fmt_int(TD), f'{TD / P * 1e5:.1f}', fmt_int(TY), f'{TY / TD:.1f}', f'{TY / P * 1e5:.0f}', fmt_int(TC / 1e6)])
+t2 = pd.DataFrame(rows, columns=['Country', 'Deaths', 'Deaths per 100,000', 'YLL', 'YLL per death', 'YLL per 100,000',
+                                 'VSLY-valued burden (EUR million)'])
+TABLES['Table 2'] = (t2, 'Table 2. Deaths, years of life lost (YLL) and VSLY-valued mortality burden from brain and other CNS cancers (ICD-10 C70-C72) by country, 2023.',
+                     'Rates are crude (not age-standardised) and use Eurostat populations on 1 January 2023. Burden in 2024 euros. Totals of deaths and YLL are sums of country values; burden is rounded separately for each row and the total, so displayed rows may not sum exactly to the total.')
 
-# S3 age-band
-band_lab={'Y_LT1':'<1','Y1-4':'1-4','Y5-9':'5-9','Y10-14':'10-14','Y15-19':'15-19','Y20-24':'20-24','Y25-29':'25-29','Y30-34':'30-34','Y35-39':'35-39','Y40-44':'40-44','Y45-49':'45-49','Y50-54':'50-54','Y55-59':'55-59','Y60-64':'60-64','Y65-69':'65-69','Y70-74':'70-74','Y75-79':'75-79','Y80-84':'80-84','Y85-89':'85-89','Y90-94':'90-94','Y_GE95':'95+'}
-border=list(band_lab); ab=yll.groupby('age').agg(deaths=('deaths','sum'),yll=('yll','sum'),mid=('age_mid','first')).reindex(border).reset_index()
-ab['grp']=ab.age.map(band_lab); ab['dp']=(ab.deaths/ab.deaths.sum()*100).round(2); ab['yp']=(ab.yll/ab.yll.sum()*100).round(2); ab['yll']=ab.yll.round(0).astype(int)
-ab[['grp','mid','deaths','dp','yll','yp']].rename(columns={'grp':'Age_group','mid':'Midpoint_age','deaths':'Deaths','dp':'Deaths_pct','yll':'YLL','yp':'YLL_pct'}).to_csv(os.path.join(_O,'tableS3_ageband.csv'),index=False)
-w=wb.create_sheet('Table S3 Age bands'); title(w,'Table S3. Deaths and YLL by age band (all 31 countries), underlying Figure 2.',6)
-hdr(w,3,['Age group (yr)','Midpoint (yr)','Deaths','Deaths (%)','YLL','YLL (%)'],[16,14,12,12,14,12]); row=4
-for _,r in ab.iterrows():
-    for j,v in enumerate([r.grp,r.mid,int(r.deaths),r.dp,int(r.yll),r.yp],1):
-        c=w.cell(row=row,column=j,value=v); c.font=df; c.border=bt
-        if j in[3,5]:c.number_format='#,##0'
-        if j in[4,6]:c.number_format='0.00'
-    row+=1
-for j,v in enumerate(['Total','—',TD,100.0,TY,100.0],1):
-    c=w.cell(row=row,column=j,value=v); c.font=bff; c.border=bh
-    if j in[3,5]:c.number_format='#,##0'
-    if j in[4,6]:c.number_format='0.00'
-row+=1; note(w,row,6,'Figure 2 combines the <1 and 1-4 bands into "0-4" for display; all other bands are shown separately. Bands are classified <65 if their midpoint is below 65.')
+# ---------------- Table 3: sensitivity summary ----------------
+def srow(key):
+    return A['scenarios'][key]
+def rng(keys, field):
+    v = [A['scenarios'][k][field] for k in keys]; return min(v), max(v)
+bb = srow('base')
+T3 = []
+T3.append(['Base case', '', f"{bb['brain_ypd']:.1f} (1)", f"{bb['brain_yll']:,} ({bb['rank_yll']})",
+           f"{bb['brain_burden_eur'] / 1e9:.1f} ({bb['rank_burden']})", ''])
+T3.append(['How life years are counted', None, None, None, None, None])
+for key, lab, purpose in [
+        ('discounted_ly', 'Future life years discounted at 3% per year', 'Health-economic convention in which later life years count less'),
+        ('sex_specific', 'Sex-specific deaths and life tables', 'Separate life expectancy for men and women'),
+        ('common_lt', 'One reference life table for all countries (Switzerland)', 'Removes national differences in life expectancy')]:
+    s = srow(key)
+    T3.append([lab, purpose, f"{s['brain_ypd']:.1f} ({s['rank_ypd']})", f"{s['brain_yll']:,} ({s['rank_yll']})",
+               f"{s['brain_burden_eur'] / 1e9:.1f} ({s['rank_burden']})", mns(f"{s['brain_burden_pct_vs_base']:+.1f}")])
+T3.append(['How life years are valued (YLL unchanged)', None, None, None, None, None])
+s = srow('uniform_vsly')
+T3.append([f"Same VSLY in every country (EUR {A['median_vsly_eur']:,.0f})", 'Removes income-linked valuation', 'Unchanged', 'Unchanged',
+           f"{s['brain_burden_eur'] / 1e9:.1f} ({s['rank_burden']})", mns(f"{s['brain_burden_pct_vs_base']:+.1f}")])
+s = srow('vsl_per_death')
+T3.append(['Value per death (national VSL, no life-year weighting)', 'Removes the effect of age at death on monetary value', 'Unchanged', 'Unchanged',
+           f"{s['brain_burden_eur'] / 1e9:.1f} ({s['rank_burden']})", mns(f"{s['brain_burden_pct_vs_base']:+.1f}")])
+lo, hi = rng(['annuity_r0', 'annuity_r15', 'annuity_r5'], 'brain_burden_eur'); plo, phi = rng(['annuity_r0', 'annuity_r15', 'annuity_r5'], 'brain_burden_pct_vs_base')
+rk = sorted({A['scenarios'][k]['rank_burden'] for k in ['annuity_r0', 'annuity_r15', 'annuity_r5']})
+T3.append(['Discount rate used to convert VSL to VSLY (0%, 1.5%, 5%)', 'Valuation convention', 'Unchanged', 'Unchanged',
+           f"{lo / 1e9:.1f} to {hi / 1e9:.1f} ({'/'.join(map(str, rk))})", mns(f"{plo:+.1f}") + ' to ' + mns(f"{phi:+.1f}")])
+ks = ['elasticity_08', 'elasticity_10', 'elasticity_12']
+lo, hi = rng(ks, 'brain_burden_eur'); plo, phi = rng(ks, 'brain_burden_pct_vs_base')
+rk = sorted({A['scenarios'][k]['rank_burden'] for k in ks})
+T3.append(['Income elasticity of VSL (0.8, 1.0, 1.2)', 'Transfer of VSL across countries', 'Unchanged', 'Unchanged',
+           f"{lo / 1e9:.1f} to {hi / 1e9:.1f} ({'/'.join(map(str, rk))})", mns(f"{plo:+.1f}") + ' to ' + mns(f"{phi:+.1f}")])
+IMPL_MAX = max(abs(E['fractional_annuity']['pct_vs_base']), abs(S['integer_mid']['pct']), *[abs((v['burden'] - TC) / TC * 100) for v in E['multiyear']['per_year'].values()])
+t3 = pd.DataFrame(T3, columns=['Scenario', 'Purpose', 'YLL per death (rank)', 'YLL (rank)', 'VSLY-valued burden, EUR billion (rank)', 'Change in burden (%)'])
+TABLES['Table 3'] = (t3, 'Table 3. Brain and other CNS cancers under alternative assumptions: YLL per death, total YLL and VSLY-valued burden, with rank among 21 cancer sites.',
+                     f"Ranks are among the 21 cancer sites recomputed under the same scenario (1 = largest). In every scenario the two highest values of YLL per death belonged to brain and other CNS cancers and cervical cancer; the highest value for any other site in any scenario was {max(A['scenarios'][k]['third_ypd'] for k in A['scenarios']):.1f}. Implementation checks (age-group midpoints rounded down to whole years, mortality years 2021 and 2022, unrounded annuity horizon) changed the burden by at most {IMPL_MAX:.1f}% and are reported in Supplementary Table S3.")
 
-# S4 Shapley (brain vs recomputed bladder)
-sh=R['shapley']['components']; diff=R['shapley']['diff']
-w=wb.create_sheet('Table S4 Shapley'); title(w,'Table S4. Exact comparator inputs and Shapley decomposition of the brain/CNS vs bladder cancer burden difference (pooled 31-country totals).',4)
-hdr(w,3,['Quantity','Brain/CNS (this study)','Bladder, recomputed (this study, primary)','Bladder, Bencina 2026 (published, external ref.)'],[30,22,26,26])
-inp=[('ICD-10 code','C70-C72','C67','C67'),('Countries (n)',31,31,'32 (incl. UK)'),('Reference year',2023,2023,2024),
- ('Deaths',TD,B['deaths'],BENC['deaths']),('YLL',TY,B['yll'],BENC['yll']),
- ('YLL per death',round(TY/TD,2),B['ypd'],BENC['ypd_32']),
- ('Mean age at death (yr)',R['brain']['meanage'],B['meanage'],'—'),
- ('Total VSLY burden (EUR)',TC,B['burden'],BENC['burden']),
- ('Average VSLY per YLL (EUR)',round(TC/TY,0),B['avg_vsly'],round(BENC['burden']/BENC['yll'],0))]
-row=4
-for r in inp:
-    for j,v in enumerate(r,1):
-        c=w.cell(row=row,column=j,value=v); c.font=df; c.border=bt
-        if isinstance(v,(int,float)) and j in[2,3,4] and abs(v)>1000:c.number_format='#,##0'
-    row+=1
-row+=1; w.cell(row=row,column=1,value='Shapley decomposition of burden difference (brain/CNS - recomputed bladder = EUR %s)'%f'{diff:,}').font=bff; row+=1
-hdr(w,row,['Factor','Contribution (EUR)','% of difference','',''],[30,22,16,2,2]); row+=1
-for f,lab in [('ypd','Higher YLL per death'),('deaths','Difference in death count'),('avg','Difference in average VSLY')]:
-    for j,v in enumerate([lab,sh[f]['eur'],f"{sh[f]['pct']:+.1f}%"],1):
-        c=w.cell(row=row,column=j,value=v); c.font=df; c.border=bt
-        if j==2:c.number_format='#,##0'
-    row+=1
-for j,v in enumerate(['Total difference',diff,'100.0%'],1):
-    c=w.cell(row=row,column=j,value=v); c.font=bff; c.border=bh
-    if j==2:c.number_format='#,##0'
-row+=1; note(w,row,4,'Primary comparator is the bladder estimate recomputed under the identical pipeline (C67, 2023, same 31 countries, same VSLY). The published Bencina bladder YLL per death (5.32) is roughly half the undiscounted remaining life expectancy used here (10.88); discounting at 3%% reduces the recomputed value only to %.2f, so the published figure reflects a different YLL construction. The published external reference reported age at diagnosis (approximately 73 years), not mean age at death, so no comparable mean age at death is shown for it. Shapley values are the mean marginal contribution of each factor (deaths x YLL-per-death x average VSLY) over all six orderings; the YLL-per-death contribution exceeds 100%% because it is partly offset by the smaller brain/CNS death count.'%R['bladder_ypd_discounted3pct'])
+# ---------------- Supplementary tables ----------------
+raw = pd.read_csv(f'{D}/raw/raw_allsites_bysex.csv')
+desc = dict(ALL_SITES); desc[RESIDUAL_CODE] = 'Other malignant neoplasms (remainder of C00-C97)'
+rows = []
+for code in list(ALL_SITES) + [RESIDUAL_CODE]:
+    d = int(base.loc[base.code == code, 'deaths'].iloc[0])
+    rows.append([cd_(code), desc[code], 'Included' if code in ALL_SITES else 'Excluded (residual category)', fmt_int(d)])
+allc = int(raw[(raw.code == 'C') & (raw.sex == 'T') & (raw.age != 'TOTAL')].deaths.sum())
+rows.append(['C00-C97', 'All malignant neoplasms', 'Check: sum of the rows above', fmt_int(allc)])
+TABLES['Table S1'] = (pd.DataFrame(rows, columns=['ICD-10', 'Eurostat shortlist category', 'Status', 'Deaths, 2023']),
+                      'Table S1. Cancer categories of the Eurostat cause-of-death shortlist (hlth_cd_aro) and inclusion in the cross-site comparison.',
+                      'The 21 included categories are mutually exclusive; together with the residual category they account for all deaths from malignant neoplasms (C00-C97) with a known five-year age group in the 31 countries. Deaths without an age group ({} of all cancer deaths; none for brain and other CNS cancers) are excluded from all counts. Aggregate codes (for example C00-C97) were used only for the check in the last row.'.format(A['deaths_without_age_group'].get('C', 0)))
+s1 = vd[['country', 'geo', 'vsl_national', 'median_age', 'remaining_le_at_median_age', 'discount_rate', 'annuity_factor', 'vsly_eur']].sort_values('country').copy()
+s1.columns = ['Country', 'ISO', 'National VSL (EUR)', 'Median age (years)', 'Remaining life expectancy at median age (years)', 'Discount rate', 'Annuity factor', 'VSLY (EUR)']
+for c in ['National VSL (EUR)', 'VSLY (EUR)']: s1[c] = s1[c].map(fmt_int)
+TABLES['Table S2'] = (s1, 'Table S2. Country-specific values of a statistical life year (VSLY) and the parameters used to reconstruct national VSL.',
+                      'VSLY values are those published by Bencina et al. (2026, Table 1), in 2024 euros, and are used unchanged in the base case. Median age is the general-population median age on 1 January 2023 (Eurostat demo_pjanind). Remaining life expectancy at the median age is interpolated from the 2023 Eurostat life table for both sexes. The annuity factor is A = sum over t = 0 to T of 1.03^-t, with T the remaining life expectancy rounded to whole years (round half to even). National VSL, needed only for the valuation scenarios, was reconstructed as VSLY multiplied by A.')
+# S3 full scenario list
+rows = []
+lab = {k: v['label'] for k, v in A['scenarios'].items()}
+for key in A['scenarios']:
+    s = A['scenarios'][key]
+    bl = sc[(sc.scenario == key) & (sc.code == 'C67')].iloc[0]
+    rows.append([s['label'], fmt_int(s['brain_yll']), f"{s['brain_ypd']:.2f}", f"{s['brain_burden_eur'] / 1e9:.2f}",
+                 '' if key == 'base' else mns(f"{s['brain_burden_pct_vs_base']:+.1f}"), s['rank_ypd'], s['rank_yll'], s['rank_burden'],
+                 f"{s['brain_burden_eur'] / bl.burden_eur:.2f}"])
+rows.append(['Uniform VSLY (mean of country values, EUR {:,})'.format(S['uniform']['mean_v']), fmt_int(TY), f'{TY / TD:.2f}', f"{S['uniform']['mean'] / 1e9:.2f}", mns(f"{S['uniform']['mean_pct']:+.1f}"), '', '', '', ''])
+rows.append(['Unrounded annuity horizon', fmt_int(TY), f'{TY / TD:.2f}', f"{E['fractional_annuity']['brain_burden'] / 1e9:.2f}", mns(f"{E['fractional_annuity']['pct_vs_base']:+.1f}"), '', '', '', ''])
+for yr, v in E['multiyear']['per_year'].items():
+    if yr == '2023': continue
+    rows.append([f'Mortality year {yr} (2023 life tables and VSLY)', fmt_int(v['yll']), f"{v['yll'] / v['deaths']:.2f}", f"{v['burden'] / 1e9:.2f}", mns(f"{(v['burden'] - TC) / TC * 100:+.1f}"), '', '', '', ''])
+rows.append(['Mean of mortality years 2021\u20132023', '', '', f"{E['multiyear']['mean_burden'] / 1e9:.2f}", mns(f"{E['multiyear']['mean_pct_vs_2023']:+.1f}"), '', '', '', ''])
+TABLES['Table S3'] = (pd.DataFrame(rows, columns=['Scenario', 'YLL', 'YLL per death', 'VSLY-valued burden (EUR billion)', 'Change vs base (%)',
+                                                  'Rank by YLL per death (of 21)', 'Rank by YLL (of 21)', 'Rank by burden (of 21)', 'Ratio to bladder cancer burden']),
+                      'Table S3. Brain and other CNS cancers: all sensitivity analyses and implementation checks.',
+                      'Ranks are among the 21 cancer sites recomputed under the same scenario; blank where the scenario was computed for brain and other CNS cancers only. The ratio to bladder cancer compares the two cancers under the same scenario (the bladder comparator links the analysis to the published VSLY estimate of Bencina et al.). Under the annuitised-VSL convention a higher discount rate lowers the annuity factor and raises VSLY, so the burden rises with the rate.')
+# S4 YLL per death by site under scenarios
+piv = sc[sc.scenario.isin(['base', 'discounted_ly', 'sex_specific', 'common_lt'])].pivot_table(index='site', columns='scenario', values='yll_per_death')
+rk = sc[sc.scenario.isin(['base', 'discounted_ly', 'sex_specific', 'common_lt'])].pivot_table(index='site', columns='scenario', values='rank_yll_per_death')
+piv = piv.sort_values('base', ascending=False)
+rows = [[s] + [f"{piv.loc[s, c]:.1f} ({int(rk.loc[s, c])})" for c in ['base', 'discounted_ly', 'sex_specific', 'common_lt']] for s in piv.index]
+TABLES['Table S4'] = (pd.DataFrame(rows, columns=['Cancer site', 'Base case', 'Discounted life years (3%)', 'Sex-specific life tables', 'Common reference life table']),
+                      'Table S4. YLL per death (rank among 21 sites) for every cancer site under the scenarios that change how life years are counted.',
+                      'Discounted life years value each death by the present value at 3% of its remaining life expectancy. Sex-specific life tables generally raise YLL per death for cancers occurring mainly in women, whose life expectancy is higher, and lower it for cancers occurring mainly in men.')
+# S5 age bands (brain)
+lab_age = {'Y_LT1': '<1', 'Y1-4': '1-4', 'Y_GE95': '95+'}
+g = yll.groupby('age').agg(deaths=('deaths', 'sum'), yll=('yll', 'sum')).reindex(list(STD)).reset_index()
+rows = [[lab_age.get(a, a[1:]), STD[a], fmt_int(d), f'{d / TD * 100:.2f}', fmt_int(y), f'{y / TY * 100:.2f}', f'{y / d:.1f}'] for a, d, y in g.values]
+rows.append(['Total', '', fmt_int(TD), '100.00', fmt_int(TY), '100.00', f'{TY / TD:.1f}'])
+TABLES['Table S5'] = (pd.DataFrame(rows, columns=['Age group (years)', 'Midpoint (years)', 'Deaths', 'Deaths (%)', 'YLL', 'YLL (%)', 'YLL per death']),
+                      'Table S5. Deaths and YLL from brain and other CNS cancers by age group, 31 countries, 2023 (data underlying Figure 1).',
+                      'YLL by age group are computed from unrounded row-level values; the total is the sum of country-level integer YLL.')
+# S6 country metrics
+rows = [[r.country, fmt_int(r.vsly), f'{r.yll / r.population * 1e5:.0f}', fmt_int(r.cost_per_capita), fmt_int(r.cost_per_death)] for r in cs.itertuples()]
+TABLES['Table S6'] = (pd.DataFrame(rows, columns=['Country', 'VSLY (EUR)', 'YLL per 100,000', 'VSLY-valued burden per capita (EUR)', 'VSLY-valued burden per death (EUR)']),
+                      'Table S6. Country-level valuation metrics for brain and other CNS cancers, 2023.',
+                      'Per-capita and per-death values combine mortality, national life expectancy and income-linked valuation; they are accounting ratios and are not age-standardised.')
+# S7 sex-specific by country
+piv = mort[mort.age != 'TOTAL'].pivot_table(index=['geo', 'age'], columns='sex', values='deaths', aggfunc='sum').reset_index().fillna(0)
+from yll_lib import build_le_lookup, remaining_le
+LL = {s: build_le_lookup(le, s) for s in 'MFT'}
+piv['U'] = (piv['T'] - piv['M'] - piv['F']).clip(lower=0)
+out = []
+for geo, gg in piv.groupby('geo'):
+    m = sum(r.M * remaining_le(LL['M'][geo], STD[r.age]) for r in gg.itertuples())
+    f = sum(r.F * remaining_le(LL['F'][geo], STD[r.age]) for r in gg.itertuples())
+    u = sum(r.U * remaining_le(LL['T'][geo], STD[r.age]) for r in gg.itertuples())
+    out.append([NAMES[geo], int(gg.M.sum()), round(m), int(gg.F.sum()), round(f), round(m + f + u),
+                int(cs.loc[cs.geo == geo, 'yll'].iloc[0])])
+out = sorted(out)
+tot = ['Total'] + [sum(r[i] for r in out) for i in range(1, 7)]
+rows = [[r[0]] + [fmt_int(x) for x in r[1:]] for r in out + [tot]]
+TABLES['Table S7'] = (pd.DataFrame(rows, columns=['Country', 'Male deaths', 'Male YLL', 'Female deaths', 'Female YLL', 'YLL, sex-specific', 'YLL, base case']),
+                      'Table S7. Brain and other CNS cancers: YLL with sex-specific mortality and life tables, by country.',
+                      'Deaths of unknown sex are valued with total-population life tables so that all deaths are retained. Country values are rounded for display.')
+# S8 bladder comparator and Shapley
+B8 = R['bladder2023']; BP = R['bencina_pub']; SH = R['shapley']
+rows = [['Countries', '31', '31', '32 (including the United Kingdom)'], ['Reference year', '2023', '2023', '2024'],
+        ['Deaths', fmt_int(TD), fmt_int(B8['deaths']), fmt_int(BP['deaths'])],
+        ['YLL', fmt_int(TY), fmt_int(B8['yll']), fmt_int(BP['yll'])],
+        ['YLL per death', f'{TY / TD:.1f}', f"{B8['yll'] / B8['deaths']:.1f}", f"{BP['ypd_32']:.1f}"],
+        ['Mean age at death (years)', f"{R['brain']['meanage']:.1f}", f"{B8['meanage']:.1f}", 'Not reported'],
+        ['VSLY-valued burden (EUR billion)', f'{TC / 1e9:.1f}', f"{B8['burden'] / 1e9:.1f}", f"{BP['burden'] / 1e9:.1f}"],
+        ['Average VSLY per YLL (EUR)', fmt_int(TC / TY), fmt_int(B8['burden'] / B8['yll']), fmt_int(BP['burden'] / BP['yll'])],
+        ['Shapley decomposition of the difference between brain/CNS and recomputed bladder burden', f"EUR {SH['diff'] / 1e9:.1f} billion", '', ''],
+        ['  Difference in YLL per death', mns(f"{SH['components']['ypd']['pct']:+.1f}%"), '', ''],
+        ['  Difference in number of deaths', mns(f"{SH['components']['deaths']['pct']:+.1f}%"), '', ''],
+        ['  Difference in average VSLY per YLL', mns(f"{SH['components']['avg']['pct']:+.1f}%"), '', '']]
+TABLES['Table S8'] = (pd.DataFrame(rows, columns=['Quantity', 'Brain and other CNS (this study)', 'Bladder, recomputed (this study)', 'Bladder, published (Bencina et al.)']),
+                      'Table S8. Brain and other CNS cancers compared with bladder cancer recomputed under the same method and with the published bladder estimate; Shapley decomposition of the difference.',
+                      'Total burden is the product of deaths, YLL per death and average VSLY per YLL. The Shapley value of each factor is its marginal contribution to the burden difference, averaged over all 3! = 6 orders in which the three factors can be switched from their bladder to their brain/CNS values (exact computation on pooled 31-country totals); the three contributions sum to the total difference. The published bladder YLL per death is about half the undiscounted remaining life expectancy at death used here; discounting at 3% lowers the recomputed value only to {:.1f}, so the published figure reflects a different YLL construction. At the 1 July 2026 extraction, for the {} countries with data for both years, bladder cancer deaths changed by {:+.1f}% between 2023 and 2024.'.format(R['bladder_ypd_discounted3pct'], R['refyear']['n'], R['refyear']['pct']))
+rows = [[r.country, fmt_int(r.deaths), fmt_int(r.yll), fmt_int(r.vsly), fmt_int(r.cost / 1e6)] for r in blad.itertuples()]
+rows.append(['Total', fmt_int(blad.deaths.sum()), fmt_int(blad.yll.sum()), '', fmt_int(blad.cost.sum() / 1e6)])
+TABLES['Table S9'] = (pd.DataFrame(rows, columns=['Country', 'Deaths', 'YLL', 'VSLY (EUR)', 'VSLY-valued burden (EUR million)']),
+                      'Table S9. Bladder cancer (C67) recomputed under the identical method, by country, 2023.', '2024 euros. Burden is rounded separately for each row and the total, so displayed rows may not sum exactly to the total.')
+PY = E['multiyear']['per_year']; yrs = list(PY)
+rows = []
+for g in sorted(PY['2023']['by_country'], key=lambda g: NAMES[g]):
+    rows.append([NAMES[g] + (' *' if POP[g] < 2_000_000 else '')] + [fmt_int(PY[y]['by_country'][g]['deaths']) for y in yrs] + [fmt_int(PY[y]['by_country'][g]['burden'] / 1e6) for y in yrs])
+rows.append(['Total'] + [fmt_int(PY[y]['deaths']) for y in yrs] + [fmt_int(PY[y]['burden'] / 1e6) for y in yrs])
+TABLES['Table S10'] = (pd.DataFrame(rows, columns=['Country'] + [f'Deaths {y}' for y in yrs] + [f'Burden {y} (EUR million)' for y in yrs]),
+                       'Table S10. Brain and other CNS cancers by country, mortality years 2021-2023, valued with 2023 life tables and VSLY.',
+                       'Life tables, VSLY and populations are held at 2023 values so that differences between years reflect mortality only. * Countries with fewer than two million inhabitants. All 31 countries reported data for each year. Deaths not reported in five-year age groups ({} in 2021, {} in 2022, {} in 2023; in 2021 and 2022 these are deaths under age 25 that Eurostat reports only in aggregated age groups for Cyprus, Luxembourg, Malta and Iceland) do not contribute YLL. Burden is rounded separately for each row and the total.'.format(*[PY[y]['deaths_not_in_five_year_bands'] for y in yrs]))
 
-# S5 audit
-w=wb.create_sheet('Table S5 Audit'); title(w,'Table S5. Pipeline audit: headline quantities, brain/CNS vs recomputed bladder (both 2023, 31 countries, identical method).',4)
-hdr(w,3,['Metric','Brain/CNS','Bladder (recomputed)','Ratio brain:bladder'],[30,20,20,18]); row=4
-aud=[('Total deaths',TD,B['deaths'],round(TD/B['deaths'],2)),('Total YLL',TY,B['yll'],round(TY/B['yll'],2)),
- ('YLL per death',round(TY/TD,1),B['ypd'],round((TY/TD)/B['ypd'],2)),('Mean age at death (yr)',R['brain']['meanage'],B['meanage'],''),
- ('VSLY-weighted burden (EUR)',TC,B['burden'],round(TC/B['burden'],2)),('Burden per death (EUR)',round(TC/TD),round(B['burden']/B['deaths']),round((TC/TD)/(B['burden']/B['deaths']),2)),
- ('Deaths <65',TD65,'—',''),('YLL <65',TY65,B['yll65'],round(TY65/B['yll65'],2)),('Burden <65 (EUR)',TC65,B['burden65'],round(TC65/B['burden65'],2))]
-for r in aud:
-    for j,v in enumerate(r,1):
-        c=w.cell(row=row,column=j,value=v); c.font=df; c.border=bt
-        if isinstance(v,(int,float)) and j in[2,3] and abs(v)>1000:c.number_format='#,##0'
-    row+=1
-note(w,row,4,'Reference-year check: for the 15 countries with both years, total bladder deaths changed by %.1f%% from 2023 to 2024, so the residual reference-year difference relative to the published estimate is small.'%R['refyear']['pct'])
+# ---------------- typography: en dash in numeric and ICD ranges ----------------
+def dash(t):
+    if not isinstance(t, str): return t
+    t = _re.sub(r'(C\d\d)-(C\d\d)', '\\1\u2013\\2', t)
+    t = _re.sub(r'(?<=\d)-(?=\d)', '\u2013', t)
+    return _re.sub(r'(?<=[\s(])-(?=\d)', '\u2212', t)
+ABBR = ' CNS, central nervous system; VSL, value of a statistical life; VSLY, value of a statistical life year; YLL, years of life lost.'
+TABLES = {k: (df, c, n + (ABBR if k in ('Table 1', 'Table 2', 'Table 3') else '')) for k, (df, c, n) in TABLES.items()}
+TABLES = {k: (df.map(dash), dash(c), dash(n)) for k, (df, c, n) in TABLES.items()}
 
-# S6 sex-specific by country
-w=wb.create_sheet('Table S6 Sex-specific'); title(w,'Table S6. Sex-specific YLL sensitivity by country (sex-specific mortality and life tables; unknown-sex deaths valued with total-population life expectancy).',7)
-STD={'Y_LT1':0.5,'Y1-4':3.0,'Y5-9':7.5,'Y10-14':12.5,'Y15-19':17.5,'Y20-24':22.5,'Y25-29':27.5,'Y30-34':32.5,'Y35-39':37.5,'Y40-44':42.5,'Y45-49':47.5,'Y50-54':52.5,'Y55-59':57.5,'Y60-64':62.5,'Y65-69':67.5,'Y70-74':72.5,'Y75-79':77.5,'Y80-84':82.5,'Y85-89':87.5,'Y90-94':92.5,'Y_GE95':97}
-def LLk(sex):
-    d={}
-    for g in le[le.sex==sex].geo.unique():
-        dd={}
-        for _,r in le[(le.sex==sex)&(le.geo==g)].iterrows():
-            a=r['age']
-            if a=='Y_LT1':dd[0]=r.le_value
-            elif a.startswith('Y'):
-                try:dd[int(a.replace('Y',''))]=r.le_value
-                except:pass
-        d[g]=dd
-    return d
-def remf(ld,age):
-    ags=sorted(ld)
-    if age<=ags[0]:return ld[ags[0]]
-    if age>=ags[-1]:return max(0,ld[ags[-1]])
-    for i in range(len(ags)-1):
-        if ags[i]<=age<=ags[i+1]:
-            f=(age-ags[i])/(ags[i+1]-ags[i]);return ld[ags[i]]*(1-f)+ld[ags[i+1]]*f
-    return 0
-piv=mort[mort.age!='TOTAL'].pivot_table(index=['geo','age'],columns='sex',values='deaths',aggfunc='sum').reset_index().fillna(0)
-piv['unknown']=(piv['T']-piv['M']-piv['F']).clip(lower=0)
-LM,LF,LT=LLk('M'),LLk('F'),LLk('T')
-rec={}
-for _,r in piv.iterrows():
-    g=r.geo; rec.setdefault(g,[0,0,0,0,0])  # md,my,fd,fy,uy
-    rec[g][0]+=r['M']; rec[g][1]+=r['M']*remf(LM.get(g,{}),STD[r.age])
-    rec[g][2]+=r['F']; rec[g][3]+=r['F']*remf(LF.get(g,{}),STD[r.age])
-    rec[g][4]+=r['unknown']*remf(LT.get(g,{}),STD[r.age])
-NAMES=dict(zip(cs.geo,cs.country)); vmap=dict(zip(vd.geo,vd.vsly_eur))
-hdr(w,3,['Country','Male deaths','Male YLL','Female deaths','Female YLL','Combined (sex-specific) YLL','Combined-sex base YLL'],[15,11,11,12,12,20,17]); row=4
-tot=[0,0,0,0,0,0]
-for g in sorted(cs.geo,key=lambda x:NAMES[x]):
-    md,my,fd,fy,uy=rec[g]; comb=round(my+fy+uy); base=int(cs.loc[cs.geo==g,'yll'].values[0])
-    for j,v in enumerate([NAMES[g],int(md),round(my),int(fd),round(fy),comb,base],1):
-        c=w.cell(row=row,column=j,value=v); c.font=df; c.border=bt
-        if j in[2,3,4,5,6,7]:c.number_format='#,##0'
-    tot[0]+=md;tot[1]+=my;tot[2]+=fd;tot[3]+=fy;tot[4]+=comb;tot[5]+=base; row+=1
-for j,v in enumerate(['Total',int(tot[0]),round(tot[1]),int(tot[2]),round(tot[3]),int(tot[4]),tot[5]],1):
-    c=w.cell(row=row,column=j,value=v); c.font=bff; c.border=bh
-    if j in[2,3,4,5,6,7]:c.number_format='#,##0'
-row+=1; note(w,row,7,'Combined sex-specific YLL = male YLL (sex-specific life tables) + female YLL (sex-specific life tables) + unknown-sex YLL (total-population life tables). All %d deaths are retained. Total combined = %s YLL vs base %s (%+.2f%%); burden EUR %s (%+.2f%%).'%(TD,f'{int(tot[4]):,}',f'{tot[5]:,}',(tot[4]-tot[5])/tot[5]*100,f"{S['sex_specific']['burden']:,}",S['sex_specific']['pct']))
+# ---------------- write ----------------
+names = {'Table 1': 'table1', 'Table 2': 'table2', 'Table 3': 'table3'}
+for k, (df, cap, note) in TABLES.items():
+    fn = names.get(k, k.replace('Table ', 'table'))
+    df.to_csv(f'{O}/{fn}.csv', index=False)
+json.dump({k: {'caption': c, 'note': n} for k, (_, c, n) in TABLES.items()}, open(f'{O}/table_captions.json', 'w'), indent=1)
 
-# S7 multi-cancer
-w=wb.create_sheet('Table S7 Multi-cancer'); title(w,'Table S7. Method-matched comparison across cancers (2023, 31 countries, identical VSLY pipeline), ordered by mean age at death.',6)
-hdr(w,3,['Cancer (ICD-10)','Deaths','YLL','VSLY burden (EUR)','YLL per death','Mean age at death (yr)'],[26,12,14,20,14,18]); row=4
-for _,r in mc.iterrows():
-    for j,v in enumerate([r.Cancer,int(r.Deaths),int(r.YLL),int(r.Burden_EUR),r.YLL_per_death,r.Mean_age_death],1):
-        c=w.cell(row=row,column=j,value=v); c.font=df; c.border=bt
-        if j in[2,3,4]:c.number_format='#,##0'
-        hl=('Brain' in str(r.Cancer)) or ('Bladder' in str(r.Cancer))
-        if hl:c.font=Font(name='Arial',size=10,bold=True)
-    row+=1
-note(w,row,6,'All quantities recomputed under the present pipeline (undiscounted remaining life expectancy at standard age-band midpoints, combined-sex, same country VSLY). Brain/CNS has the youngest mean age at death and highest YLL per death; its total burden is smaller than several higher-incidence cancers, indicating that its distinctive feature is premature-mortality intensity rather than aggregate size.')
-
-# S8 bladder country-level
-w=wb.create_sheet('Table S8 Bladder'); title(w,'Table S8. Recomputed bladder cancer (C67) comparator by country (2023, identical pipeline).',5)
-blad['cpc']=blad.cost/blad.geo.map(dict(zip(cs.geo,cs.population)))
-hdr(w,3,['Country','Deaths','YLL','VSLY (EUR)','VSLY burden (EUR)'],[16,12,12,14,20]); row=4
-for _,r in blad.sort_values('country').iterrows():
-    for j,v in enumerate([r.country,int(r.deaths),int(r.yll),int(r.vsly),int(r.cost)],1):
-        c=w.cell(row=row,column=j,value=v); c.font=df; c.border=bt
-        if j>1:c.number_format='#,##0'
-    row+=1
-for j,v in enumerate(['Total',B['deaths'],B['yll'],'—',B['burden']],1):
-    c=w.cell(row=row,column=j,value=v); c.font=bff; c.border=bh
-    if j in[2,3,5]:c.number_format='#,##0'
-row+=1; note(w,row,5,'Bladder cancer recomputed for method-matching. Total burden EUR %s exceeds the published Bencina 32-country estimate (EUR %s) owing to the different YLL construction (see Table S4).'%(f"{B['burden']:,}",f"{BENC['burden']:,}"))
-
-# S9 country-level metrics
-w=wb.create_sheet('Table S9 Country metrics'); title(w,'Table S9. Country-level burden metrics, 2023 (crude, not age-standardised).',5)
-hdr(w,3,['Country','Deaths per 100,000 (crude)','YLL per death','VSLY burden per capita (EUR)','VSLY burden per recorded death (EUR)'],[16,16,12,18,22]); row=4
-for _,r in csa.iterrows():
-    for j,v in enumerate([r.country,round(r.deaths_per_100k,1),round(r.yll_per_death,1),round(r.cost_per_capita),round(r.cost_per_death)],1):
-        c=w.cell(row=row,column=j,value=v); c.font=df; c.border=bt
-        if j in[4,5]:c.number_format='#,##0'
-        if j in[2,3]:c.number_format='0.0'
-    row+=1
-note(w,row,5,'YLL per death is the country-level ratio (total YLL / total deaths). "VSLY burden per recorded death" is an accounting ratio, not the monetary value of an individual life. Rates are crude and reflect registry and coding practice as well as epidemiology.')
-
-# S10 sex-specific nine-cancer comparison
-sx=RV['sex_specific_nine']['table']
-w=wb.create_sheet('Table S10 Sex-specific cancers'); title(w,'Table S10. Nine-cancer comparison recomputed with sex-specific mortality and sex-specific life tables (unknown-sex deaths valued with total-population life expectancy).',5)
-hdr(w,3,['Cancer','Deaths','YLL (sex-specific)','YLL per death','VSLY burden (EUR bn)'],[24,12,16,14,18]); row=4
-for k in sorted(sx, key=lambda k:-sx[k]['ypd']):
-    v=sx[k]; hl='Brain' in k
-    for j,val in enumerate([k,v['deaths'],v['yll'],v['ypd'],round(v['burden']/1e9,1)],1):
-        c=w.cell(row=row,column=j,value=val); c.font=Font(name='Arial',size=10,bold=True) if hl else df; c.border=bt
-        if j in[2,3]:c.number_format='#,##0'
-        if j==5:c.number_format='0.0'
-    row+=1
-note(w,row,5,'Ordered by YLL per death. Brain/CNS retains the highest YLL per death; prostate cancer falls with male life tables and breast cancer rises with female life tables, as expected.')
-
-# S11 multi-year
-mm=RV['multiyear']['per_year']
-w=wb.create_sheet('Table S11 Multi-year'); title(w,'Table S11. Brain/CNS mortality years 2021-2023 valued with constant 2023 life tables and VSLY (isolates mortality variability).',4)
-hdr(w,3,['Mortality year','Deaths','YLL','VSLY burden (EUR bn)'],[14,12,14,18]); row=4
-for yr in ['2021','2022','2023']:
-    v=mm[yr]
-    for j,val in enumerate([yr,v['deaths'],v['yll'],round(v['burden']/1e9,1)],1):
-        c=w.cell(row=row,column=j,value=val); c.font=df; c.border=bt
-        if j in[2,3]:c.number_format='#,##0'
-        if j==4:c.number_format='0.0'
-    row+=1
-for j,val in enumerate(['Mean 2021-2023','','',round(RV['multiyear']['mean_burden']/1e9,1)],1):
-    c=w.cell(row=row,column=j,value=val); c.font=bff; c.border=bh
-    if j==4:c.number_format='0.0'
-row+=1; note(w,row,4,'Life tables, VSLY values and populations held at 2023 so that year-to-year differences reflect mortality alone. All 31 countries have complete data in each year.')
-
-wb.save(os.path.join(_O,'tables.xlsx'))
-print('tables.xlsx saved with sheets:', wb.sheetnames)
-print(f'Table1 total {TD}/{TY}/{TC:,}; bladder {B["burden"]:,}; ratio {R["ratio_burden"]}')
+wb = Workbook(); wb.remove(wb.active); wb.properties.creator = 'Aaron Lawson McLean'; wb.properties.lastModifiedBy = 'Aaron Lawson McLean'
+thin = Side('thin', color='808080')
+for k, (df, cap, note) in TABLES.items():
+    ws = wb.create_sheet(k)
+    ws.cell(row=1, column=1, value=cap).font = Font(name='Arial', bold=True, size=10)
+    for j, h in enumerate(df.columns, 1):
+        c = ws.cell(row=3, column=j, value=h); c.font = Font(name='Arial', bold=True, size=9)
+        c.alignment = Alignment(wrap_text=True, vertical='bottom'); c.border = Border(top=thin, bottom=thin)
+        ws.column_dimensions[get_column_letter(j)].width = max(12, min(48, max(len(str(h)), df[h].astype(str).str.len().max()) + 2))
+    for i, row in enumerate(df.itertuples(index=False), 4):
+        for j, v in enumerate(row, 1):
+            c = ws.cell(row=i, column=j, value=None if v is None else v); c.font = Font(name='Arial', size=9)
+    ws.cell(row=len(df) + 5, column=1, value=note).font = Font(name='Arial', italic=True, size=8)
+wb.save(f'{O}/tables.xlsx')
+print('Tables written:', ', '.join(TABLES))
+print(t1.to_string(index=False)); print(t3.to_string(index=False))

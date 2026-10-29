@@ -1,0 +1,11 @@
+Scenario,Purpose,YLL per death (rank),YLL (rank),"VSLY-valued burden, EUR billion (rank)",Change in burden (%)
+Base case,,20.2 (1),"688,800 (7)",85.4 (7),
+How life years are counted,,,,,
+Future life years discounted at 3% per year,Health-economic convention in which later life years count less,13.8 (2),"470,905 (8)",58.3 (8),−31.8
+Sex-specific deaths and life tables,Separate life expectancy for men and women,19.8 (2),"676,932 (6)",84.0 (6),−1.7
+One reference life table for all countries (Switzerland),Removes national differences in life expectancy,21.7 (2),"739,137 (7)",91.2 (7),+6.8
+How life years are valued (YLL unchanged),,,,,
+"Same VSLY in every country (EUR 110,400)",Removes income-linked valuation,Unchanged,Unchanged,76.0 (7),−11.0
+"Value per death (national VSL, no life-year weighting)",Removes the effect of age at death on monetary value,Unchanged,Unchanged,98.8 (11),+15.6
+"Discount rate used to convert VSL to VSLY (0%, 1.5%, 5%)",Valuation convention,Unchanged,Unchanged,51.4 to 112.3 (7),−39.8 to +31.5
+"Income elasticity of VSL (0.8, 1.0, 1.2)",Transfer of VSL across countries,Unchanged,Unchanged,82.4 to 88.4 (7),−3.6 to +3.5

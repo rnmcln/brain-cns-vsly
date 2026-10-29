@@ -5,46 +5,7 @@
   "brain_burden": 58283282480,
   "bladder_burden": 41739024600,
   "ratio": 1.4,
-  "brain_pct_vs_base": -31.8,
-  "ypd_rank_first": "Brain/CNS",
-  "nine": {
-   "Brain/CNS": {
-    "ypd": 13.8,
-    "burden": 58283282480
-   },
-   "Bladder": {
-    "ypd": 8.7,
-    "burden": 41739024600
-   },
-   "Pancreas": {
-    "ypd": 10.7,
-    "burden": 123988289600
-   },
-   "Lung": {
-    "ypd": 11.4,
-    "burden": 340617603000
-   },
-   "Colorectal": {
-    "ypd": 10.0,
-    "burden": 168037438800
-   },
-   "Stomach": {
-    "ypd": 10.8,
-    "burden": 60390603200
-   },
-   "Breast": {
-    "ypd": 10.9,
-    "burden": 120914303720
-   },
-   "Prostate": {
-    "ypd": 7.9,
-    "burden": 72846687440
-   },
-   "Melanoma": {
-    "ypd": 11.1,
-    "burden": 23481077200
-   }
-  }
+  "brain_pct_vs_base": -31.8
  },
  "common_lifetable": {
   "reference": "CH (highest observed national life expectancy)",
@@ -55,69 +16,9 @@
   "brain_pct_vs_base": 6.8,
   "yll_pct_vs_base": 7.3
  },
- "sex_specific_nine": {
-  "table": {
-   "Brain/CNS (C70-C72)": {
-    "deaths": 34103,
-    "yll": 676930,
-    "ypd": 19.8,
-    "burden": 83959734520
-   },
-   "Pancreas": {
-    "deaths": 91517,
-    "yll": 1251427,
-    "ypd": 13.7,
-    "burden": 158770638520
-   },
-   "Lung": {
-    "deaths": 240559,
-    "yll": 3485606,
-    "ypd": 14.5,
-    "burden": 432327484680
-   },
-   "Colorectal": {
-    "deaths": 138292,
-    "yll": 1750117,
-    "ypd": 12.7,
-    "burden": 213562734440
-   },
-   "Stomach": {
-    "deaths": 46794,
-    "yll": 648983,
-    "ypd": 13.9,
-    "burden": 77716923640
-   },
-   "Breast": {
-    "deaths": 88628,
-    "yll": 1398803,
-    "ypd": 15.8,
-    "burden": 175006673400
-   },
-   "Prostate": {
-    "deaths": 71984,
-    "yll": 626119,
-    "ypd": 8.7,
-    "burden": 79749469520
-   },
-   "Melanoma": {
-    "deaths": 16467,
-    "yll": 244468,
-    "ypd": 14.8,
-    "burden": 31313801720
-   },
-   "Bladder": {
-    "deaths": 39814,
-    "yll": 408758,
-    "ypd": 10.3,
-    "burden": 49141961920
-   }
-  },
-  "ypd_rank_first": "Brain/CNS (C70-C72)",
-  "brain_pct_vs_base": -1.7
- },
  "fractional_annuity": {
-  "brain_burden": 85561459354,
-  "pct_vs_base": 0.19
+  "brain_burden": 85153196556,
+  "pct_vs_base": -0.29
  },
  "multiyear": {
   "per_year": {
@@ -125,26 +26,407 @@
     "deaths": 33005,
     "yll": 674218,
     "burden": 83465473720,
-    "n_geo": 31
+    "n_geo": 31,
+    "deaths_not_in_five_year_bands": 5,
+    "by_country": {
+     "AT": {
+      "deaths": 596,
+      "burden": 1785797280
+     },
+     "BE": {
+      "deaths": 703,
+      "burden": 2407443120
+     },
+     "BG": {
+      "deaths": 659,
+      "burden": 1003491840
+     },
+     "CH": {
+      "deaths": 579,
+      "burden": 2335002320
+     },
+     "CY": {
+      "deaths": 48,
+      "burden": 91499520
+     },
+     "CZ": {
+      "deaths": 716,
+      "burden": 1643856000
+     },
+     "DE": {
+      "deaths": 6022,
+      "burden": 19448726400
+     },
+     "DK": {
+      "deaths": 353,
+      "burden": 1151484880
+     },
+     "EE": {
+      "deaths": 83,
+      "burden": 193310400
+     },
+     "EL": {
+      "deaths": 1145,
+      "burden": 1761566320
+     },
+     "ES": {
+      "deaths": 3234,
+      "burden": 6842588320
+     },
+     "FI": {
+      "deaths": 382,
+      "burden": 1124686200
+     },
+     "FR": {
+      "deaths": 4059,
+      "burden": 11391996600
+     },
+     "HR": {
+      "deaths": 457,
+      "burden": 777687040
+     },
+     "HU": {
+      "deaths": 634,
+      "burden": 1178310240
+     },
+     "IE": {
+      "deaths": 291,
+      "burden": 1138978400
+     },
+     "IS": {
+      "deaths": 26,
+      "burden": 59416360
+     },
+     "IT": {
+      "deaths": 4190,
+      "burden": 9959744280
+     },
+     "LT": {
+      "deaths": 224,
+      "burden": 527640240
+     },
+     "LU": {
+      "deaths": 30,
+      "burden": 117771960
+     },
+     "LV": {
+      "deaths": 159,
+      "burden": 296327400
+     },
+     "MT": {
+      "deaths": 29,
+      "burden": 55972800
+     },
+     "NL": {
+      "deaths": 951,
+      "burden": 3176826240
+     },
+     "NO": {
+      "deaths": 392,
+      "burden": 1632451680
+     },
+     "PL": {
+      "deaths": 2849,
+      "burden": 5255648120
+     },
+     "PT": {
+      "deaths": 872,
+      "burden": 1501463000
+     },
+     "RO": {
+      "deaths": 1493,
+      "burden": 2743396760
+     },
+     "RS": {
+      "deaths": 617,
+      "burden": 592737600
+     },
+     "SE": {
+      "deaths": 678,
+      "burden": 2277184000
+     },
+     "SI": {
+      "deaths": 158,
+      "burden": 346545600
+     },
+     "SK": {
+      "deaths": 376,
+      "burden": 645922800
+     }
+    }
    },
    "2022": {
     "deaths": 33922,
     "yll": 691928,
     "burden": 85923428520,
-    "n_geo": 31
+    "n_geo": 31,
+    "deaths_not_in_five_year_bands": 2,
+    "by_country": {
+     "AT": {
+      "deaths": 655,
+      "burden": 2061372240
+     },
+     "BE": {
+      "deaths": 665,
+      "burden": 2196253440
+     },
+     "BG": {
+      "deaths": 590,
+      "burden": 890666720
+     },
+     "CH": {
+      "deaths": 545,
+      "burden": 2294907800
+     },
+     "CY": {
+      "deaths": 37,
+      "burden": 63237120
+     },
+     "CZ": {
+      "deaths": 810,
+      "burden": 1829438400
+     },
+     "DE": {
+      "deaths": 6297,
+      "burden": 20183824800
+     },
+     "DK": {
+      "deaths": 413,
+      "burden": 1411854080
+     },
+     "EE": {
+      "deaths": 100,
+      "burden": 222014400
+     },
+     "EL": {
+      "deaths": 1058,
+      "burden": 1595349920
+     },
+     "ES": {
+      "deaths": 3333,
+      "burden": 7046990240
+     },
+     "FI": {
+      "deaths": 396,
+      "burden": 1161619600
+     },
+     "FR": {
+      "deaths": 4287,
+      "burden": 11810550600
+     },
+     "HR": {
+      "deaths": 388,
+      "burden": 661627200
+     },
+     "HU": {
+      "deaths": 610,
+      "burden": 1155656160
+     },
+     "IE": {
+      "deaths": 342,
+      "burden": 1362961600
+     },
+     "IS": {
+      "deaths": 23,
+      "burden": 57849600
+     },
+     "IT": {
+      "deaths": 4348,
+      "burden": 10484784600
+     },
+     "LT": {
+      "deaths": 271,
+      "burden": 605759280
+     },
+     "LU": {
+      "deaths": 30,
+      "burden": 130509360
+     },
+     "LV": {
+      "deaths": 164,
+      "burden": 282187920
+     },
+     "MT": {
+      "deaths": 29,
+      "burden": 72764640
+     },
+     "NL": {
+      "deaths": 1026,
+      "burden": 3342661760
+     },
+     "NO": {
+      "deaths": 381,
+      "burden": 1589793120
+     },
+     "PL": {
+      "deaths": 2953,
+      "burden": 5555222200
+     },
+     "PT": {
+      "deaths": 900,
+      "burden": 1628630000
+     },
+     "RO": {
+      "deaths": 1469,
+      "burden": 2596518760
+     },
+     "RS": {
+      "deaths": 630,
+      "burden": 612929760
+     },
+     "SE": {
+      "deaths": 641,
+      "burden": 2049907200
+     },
+     "SI": {
+      "deaths": 162,
+      "burden": 336057600
+     },
+     "SK": {
+      "deaths": 369,
+      "burden": 629528400
+     }
+    }
    },
    "2023": {
     "deaths": 34103,
     "yll": 688800,
     "burden": 85400032240,
-    "n_geo": 31
+    "n_geo": 31,
+    "deaths_not_in_five_year_bands": 0,
+    "by_country": {
+     "AT": {
+      "deaths": 606,
+      "burden": 1911587040
+     },
+     "BE": {
+      "deaths": 697,
+      "burden": 2229638400
+     },
+     "BG": {
+      "deaths": 588,
+      "burden": 879240320
+     },
+     "CH": {
+      "deaths": 565,
+      "burden": 2415008280
+     },
+     "CY": {
+      "deaths": 53,
+      "burden": 102804480
+     },
+     "CZ": {
+      "deaths": 783,
+      "burden": 1660084800
+     },
+     "DE": {
+      "deaths": 5994,
+      "burden": 19169193600
+     },
+     "DK": {
+      "deaths": 475,
+      "burden": 1521192400
+     },
+     "EE": {
+      "deaths": 85,
+      "burden": 199492800
+     },
+     "EL": {
+      "deaths": 1052,
+      "burden": 1578482640
+     },
+     "ES": {
+      "deaths": 3471,
+      "burden": 7292350560
+     },
+     "FI": {
+      "deaths": 395,
+      "burden": 1200264200
+     },
+     "FR": {
+      "deaths": 4274,
+      "burden": 11685605400
+     },
+     "HR": {
+      "deaths": 381,
+      "burden": 669664320
+     },
+     "HU": {
+      "deaths": 694,
+      "burden": 1312148160
+     },
+     "IE": {
+      "deaths": 350,
+      "burden": 1409256000
+     },
+     "IS": {
+      "deaths": 32,
+      "burden": 73637720
+     },
+     "IT": {
+      "deaths": 4585,
+      "burden": 10883668080
+     },
+     "LT": {
+      "deaths": 253,
+      "burden": 570515920
+     },
+     "LU": {
+      "deaths": 29,
+      "burden": 131293200
+     },
+     "LV": {
+      "deaths": 152,
+      "burden": 268650120
+     },
+     "MT": {
+      "deaths": 31,
+      "burden": 70611840
+     },
+     "NL": {
+      "deaths": 1030,
+      "burden": 3319084000
+     },
+     "NO": {
+      "deaths": 402,
+      "burden": 1579318920
+     },
+     "PL": {
+      "deaths": 2988,
+      "burden": 5472151720
+     },
+     "PT": {
+      "deaths": 840,
+      "burden": 1494591520
+     },
+     "RO": {
+      "deaths": 1413,
+      "burden": 2492093240
+     },
+     "RS": {
+      "deaths": 613,
+      "burden": 574933760
+     },
+     "SE": {
+      "deaths": 701,
+      "burden": 2176057600
+     },
+     "SI": {
+      "deaths": 180,
+      "burden": 402628800
+     },
+     "SK": {
+      "deaths": 391,
+      "burden": 654782400
+     }
+    }
    }
   },
   "mean_burden": 84929644826,
   "mean_pct_vs_2023": -0.6
  },
  "oecd2025": {
-  "popweighted_vsl_used_eur": 2992227,
+  "popweighted_vsl_used_eur": 2950846,
   "eu_base_vsl_usd_ppp2022_million": 8.4,
   "ci_95": "7.0-9.8",
   "recommended_income_elasticity": 1.0,
